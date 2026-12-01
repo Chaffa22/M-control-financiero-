@@ -3,1012 +3,452 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#DDF5E8">
+<meta name="theme-color" content="#1F7A5A">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
 <title>PlataOK</title>
 <style>
 :root{
---ink:#174D3C;
---muted:#668078;
---bg:#F1F8F4;
---card:#fff;
---line:#DCEBE2;
---green:#35A978;
---mint:#DDF5E8;
---red:#BD4B55;
---amber:#C98A1B;
---soft:#EAF5EE;
+  --bg:#F3F8F5;--card:#fff;--ink:#17352B;--muted:#62786F;--line:#DDEAE3;
+  --accent:#1F7A5A;--on-accent:#fff;--soft:#E6F2EB;--bar:#CFE6DA;--warn:#B4443F;
+  color-scheme:light;
 }
+@media (prefers-color-scheme:dark){:root{
+  --bg:#0E1814;--card:#16241E;--ink:#E4F1EA;--muted:#93AAA0;--line:#243630;
+  --accent:#2E9E78;--on-accent:#fff;--soft:#1D2F27;--bar:#2A4A3C;--warn:#D9665F;
+  color-scheme:dark;
+}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:15px system-ui,sans-serif}
-header{background:linear-gradient(135deg,#DDF5E8,#BCEBD1);color:var(--ink);padding:20px 17px;border-radius:0 0 24px 24px}
-h1{font-size:22px;margin:0}
-header small{color:#477663}
-.logo{display:flex;align-items:center;gap:10px}
-.logoMark{width:43px;height:43px;border-radius:13px;background:#174D3C;color:#DDF5E8;display:flex;align-items:center;justify-content:center}
-.logoMark svg,.welcomeLogo svg{width:100%;height:100%;display:block}
-.acctRow{display:flex;gap:8px;overflow-x:auto;margin:8px 0 2px;padding-bottom:4px;scrollbar-width:thin}
-.acctRow>div{background:#FFFFFFA8;padding:9px 12px;border-radius:12px;flex:none;min-width:104px}
-.acctRow small{display:block;white-space:nowrap}
-.acctRow b{display:block;font-size:16px;margin-top:2px;white-space:nowrap}
-.srcList{margin-top:3px;display:grid;gap:3px}
-.summary .srcList{gap:6px}
-.summary .srcList>div{background:none;padding:0;border-radius:0;font-size:12px;color:var(--muted)}
-.summary .srcList b{display:block;font-size:15px;margin:0;white-space:nowrap;color:var(--ink)}
-.summary{display:grid;grid-template-columns:1.5fr 1fr;gap:9px}
-.summary>div{background:#FFFFFFA8;padding:11px;border-radius:12px;min-width:0}
-.summary b{display:block;font-size:18px;margin-top:3px}
-.wrap{max-width:720px;margin:auto;padding:13px 13px 90px}
-.tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:13px 0}
-.tab,button{border:0;border-radius:11px;padding:11px 9px;font-weight:650;background:var(--ink);color:white;font-size:13px;cursor:pointer}
-.tab{background:#E1EEE6;color:var(--ink)}
-.tab.active{background:var(--ink);color:white}
-.panel{display:none}.panel.active{display:block}
-.card{background:var(--card);border:1px solid var(--line);border-radius:15px;padding:14px;margin:10px 0}
-.row{display:flex;justify-content:space-between;align-items:center;gap:9px}
-.actions{display:flex;gap:8px;flex-wrap:wrap}
-.actions button{flex:1}
-.secondary{background:var(--soft);color:var(--ink)}
-.danger{background:#F9E9EB;color:#A63843}
-.title{font-weight:800;margin:17px 2px 7px}
-.field{margin:10px 0}
-.field label{display:block;font-size:13px;font-weight:700;margin-bottom:5px}
-.field input,.field select,.field textarea{width:100%;padding:11px;border:1px solid #D4E3DA;border-radius:10px;background:white;font:inherit;color:var(--ink)}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.full{width:100%}
-.item{padding:10px 0;border-bottom:1px solid var(--line)}
-.item:last-child{border:0}
-.green{color:var(--green)}.red{color:var(--red)}.amber{color:var(--amber)}
-.muted{color:var(--muted);font-size:13px}
-.empty{text-align:center;color:var(--muted);padding:18px 4px}
-.note{font-size:12px;line-height:1.45;background:#FFF7E5;padding:11px;border-radius:10px;color:#6B5426;margin:10px 0}
-.note.info{background:var(--soft);color:var(--ink)}
-.banner{background:#FFF1D6;border:1px solid #F1D9A2;color:#6B5426;border-radius:14px;padding:12px;margin:10px 0}
-.banner button{margin-top:8px;background:#6B5426}
-.footer{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid var(--line);padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;gap:8px;z-index:3}
-.footer button{flex:1}
-.hide{display:none!important}
-.tag{font-size:11px;background:var(--soft);padding:3px 7px;border-radius:20px}
-.signature{text-align:center;color:var(--muted);font-size:12px;padding:20px 8px 8px;line-height:1.5}
-.bar{height:7px;border-radius:6px;background:var(--soft);margin-top:6px;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--green);border-radius:6px}
-.bar i.warn{background:var(--amber)}.bar i.over{background:var(--red)}
-.overlay,.mOv{position:fixed;inset:0;background:#123D30E8;z-index:20;display:flex;align-items:center;justify-content:center;padding:18px}
-.mOv{z-index:30;background:#123D30B8;padding:12px}
-.modal{background:white;border-radius:18px;padding:16px;width:100%;max-width:460px;max-height:92vh;overflow:auto}
-.welcome{background:white;border-radius:23px;padding:22px;width:100%;max-width:430px;max-height:90vh;overflow:auto;text-align:center}
-.welcomeLogo{width:75px;height:75px;margin:0 auto 13px;border-radius:22px;background:var(--ink);color:var(--mint);display:flex;align-items:center;justify-content:center}
-.welcome h2{margin:5px 0}.welcome p{color:var(--muted);line-height:1.5}
-.welcomeStep{min-height:135px;padding:12px 4px}
-.stepDots{display:flex;justify-content:center;gap:6px;margin:12px}
-.dot{width:8px;height:8px;border-radius:50%;background:#D6E5DC}
-.dot.on{background:var(--green)}
-details.acc{background:var(--card);border:1px solid var(--line);border-radius:15px;margin:10px 0;overflow:hidden}
-details.acc>summary{list-style:none;cursor:pointer;padding:15px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
-details.acc>summary::-webkit-details-marker{display:none}
-details.acc>summary::after{content:'›';display:inline-block;transform:rotate(90deg);color:var(--muted);font-size:22px;line-height:1}
-details.acc[open]>summary::after{transform:rotate(-90deg)}
-details.acc>.inner{padding:2px 14px 14px;border-top:1px solid var(--line)}
-details.acc .title{margin:14px 2px 7px}
-.count{font-weight:600;font-size:12px;color:var(--muted);margin-left:8px}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto;padding:14px 16px calc(112px + env(safe-area-inset-bottom))}
+.brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;padding:4px 0 10px}
+.brand i{width:32px;height:32px;border-radius:10px;background:var(--accent);display:grid;place-items:center}
+.brand svg{width:22px;height:22px}
+.muted{color:var(--muted);font-size:14px}
+h2{font-size:15px;margin:22px 2px 8px;font-weight:800}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--line);width:100%;text-align:left}
+.item:last-child{border-bottom:0}
+.item small{display:block;color:var(--muted);font-size:13px}
+.item b{white-space:nowrap}
+.empty{text-align:center;color:var(--muted);padding:18px 6px}
+
+/* mes */
+.mnav{display:flex;align-items:center;justify-content:space-between;margin:2px 0 10px}
+.mnav b{font-size:17px}
+.mnav button{width:40px;height:40px;border-radius:12px;background:var(--soft);font-size:18px}
+.mnav button:disabled{opacity:.35}
+
+/* hero */
+.hero{background:var(--accent);color:var(--on-accent);border-radius:20px;padding:18px}
+.hero.neg{background:var(--warn)}
+.hl{font-size:14px;opacity:.9}
+.hv{font-size:42px;font-weight:800;letter-spacing:-.5px;line-height:1.15;margin:2px 0 10px;font-variant-numeric:tabular-nums}
+.hbar{height:8px;border-radius:6px;background:#ffffff40;overflow:hidden}
+.hbar i{display:block;height:100%;background:#fff;border-radius:6px}
+.hrow{display:flex;gap:10px;margin-top:12px}
+.hrow>div{flex:1;background:#ffffff26;border-radius:12px;padding:9px 11px}
+.hrow small{display:block;font-size:12px;opacity:.9}
+.hrow b{font-size:17px;font-variant-numeric:tabular-nums}
+.hint{margin-top:10px;font-size:14px;opacity:.95}
+
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;padding:13px;border-radius:14px;font-weight:700;background:var(--soft);color:var(--ink);margin-top:10px}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.danger{background:none;color:var(--warn);border:1px solid var(--line)}
+
+/* categorías */
+.cat{padding:9px 0}
+.cat .top{display:flex;justify-content:space-between;gap:8px;font-size:15px}
+.cat .bar{height:7px;border-radius:5px;background:var(--soft);margin-top:6px;overflow:hidden}
+.cat .bar i{display:block;height:100%;background:var(--accent);border-radius:5px}
+.over{color:var(--warn)}
+
+/* ahorro */
+.sv .name{font-weight:800;font-size:16px}
+.sv .big{font-size:32px;font-weight:800;margin:2px 0;font-variant-numeric:tabular-nums}
+.sv .acts{display:flex;gap:8px;margin-top:10px}
+.sv .acts .btn{margin-top:0}
+
+/* barra inferior */
+.nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;align-items:center;justify-content:center;gap:4px;padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:5}
+.nav>*{max-width:140px}
+.nb{flex:1;padding:8px 4px;border-radius:12px;color:var(--muted);font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
+.nb span{font-size:19px;line-height:1}
+.nb.on{color:var(--accent)}
+.add{flex:1.4;background:var(--accent);color:var(--on-accent);border-radius:16px;padding:14px 6px;font-weight:800;font-size:16px}
+
+/* hoja */
+.ov{position:fixed;inset:0;background:#0009;z-index:30;display:flex;align-items:flex-end;justify-content:center}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));max-height:94vh;overflow:auto}
+.sh-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;font-size:18px}
+.x{width:36px;height:36px;border-radius:10px;background:var(--soft);font-size:15px}
+.lbl{font-size:13px;font-weight:700;margin:14px 0 6px;color:var(--muted)}
+.inp{width:100%;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+.inp.big{font-size:28px;font-weight:800;padding:10px 12px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{background:var(--soft);color:var(--ink);padding:10px 14px;border-radius:20px}
-.chip.on{background:var(--ink);color:#fff}
-.inp{width:100%;padding:11px;border:1px solid #D4E3DA;border-radius:10px;background:white;font:inherit;color:var(--ink)}
-.setup{background:white;border-radius:23px;padding:22px;width:100%;max-width:430px;max-height:92vh;overflow:auto}
-.setup h2{margin:4px 0 6px}
-.setup .nav{display:flex;gap:8px;margin-top:16px}
-.setup .nav button{flex:1}
+.chip{padding:10px 14px;border-radius:20px;background:var(--soft);font-weight:600;font-size:15px}
+.chip.on{background:var(--accent);color:var(--on-accent)}
+.sh-f{display:flex;gap:10px;margin-top:18px}
+.sh-f button{flex:1;padding:14px;border-radius:14px;font-weight:800}
+.sh-f .primary{background:var(--accent);color:var(--on-accent);flex:2}
+.sh-f .ghost{background:none;border:1px solid var(--line);color:var(--ink)}
+.sh-f .red{color:var(--warn)}
+.err{color:var(--warn);font-size:14px;min-height:18px;margin-top:8px}
+.banner{background:var(--soft);border-radius:14px;padding:12px;margin:0 0 12px;font-size:14px}
+.banner button{margin-top:8px;padding:9px 14px;border-radius:10px;background:var(--accent);color:var(--on-accent);font-weight:700}
+.tag{font-size:11px;background:var(--soft);padding:3px 8px;border-radius:20px;margin-left:6px;font-weight:600;color:var(--muted)}
+.sig{text-align:center;color:var(--muted);font-size:12px;margin-top:24px}
 </style>
 </head>
 <body>
+<div class="wrap">
+  <div class="brand"><i><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M10 12h20c13 0 18 16 7 23l15 17H37L23 35v17H10V12zm13 11v12h8c7 0 7-12 0-12h-8z" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><path d="M34 12h12l-9 40H25l9-40z" fill="#fff"/></svg></i>PlataOK</div>
+  <section id="home" class="view"></section>
+  <section id="ahorro" class="view" hidden></section>
+  <section id="ajustes" class="view" hidden></section>
+</div>
 
-<header>
-<div class="logo"><div class="logoMark">
-  <svg viewBox="0 0 64 64" aria-label="RV">
-    <path d="M10 12h20c13 0 18 16 7 23l15 17H37L23 35v17H10V12zm13 11v12h8c7 0 7-12 0-12h-8z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M34 12h12l-9 40H25l9-40z" fill="currentColor"/>
-  </svg>
-</div>
-<div>
-<h1>PlataOK</h1>
-<small>Tu plata, bajo control</small>
-<div style="font-size:11px;color:#477663">Una app creada por Rafa Velazquez</div>
-</div>
-</div>
-<div style="margin-top:15px">
-<small>MIS CUENTAS</small>
-<div class="acctRow" id="balance"></div>
-</div>
-<div class="summary">
-<div><small>Ingresos del mes</small><div class="srcList" id="income"></div></div>
-<div><small>Gastos del mes</small><b id="expenses">$ 0</b></div>
-</div>
-</header>
-
-<main class="wrap">
-<nav class="tabs">
-<button class="tab active" data-tab="home">Inicio</button>
-<button class="tab" data-tab="movements">Movimientos</button>
-<button class="tab" data-tab="savings">Ahorros</button>
-<button class="tab" data-tab="more">Más</button>
+<nav class="nav">
+  <button class="nb" data-v="home"><span>⌂</span>Inicio</button>
+  <button class="add" id="addBtn">＋ Gasto</button>
+  <button class="nb" data-v="ahorro"><span>◎</span>Ahorro</button>
+  <button class="nb" data-v="ajustes"><span>⚙</span>Ajustes</button>
 </nav>
-
-<section id="home" class="panel active">
-<div class="actions">
-<button onclick="openForm('expense')">＋ Gasto</button>
-<button class="secondary" onclick="openForm('income')">＋ Ingreso</button>
-</div>
-<div id="firstSteps"></div>
-<div id="banner"></div>
-<div class="title">Mis cuentas</div>
-<div class="card" id="accountSummary"></div>
-<div class="title">Resumen del mes</div>
-<div class="card" id="monthSummary"></div>
-<div id="secCat"><div class="title">Gastos por categoría</div>
-<div class="card" id="categorySummary"></div>
-<div class="muted" id="creditModeNote" style="margin:-4px 2px 8px"></div></div>
-<div id="secInst"><div class="title">Próximas cuotas</div>
-<div class="card" id="installSummary"></div></div>
-<div id="secSvc"><div class="title">Servicios del mes</div>
-<div class="card" id="serviceSummary"></div></div>
-<div class="title">Últimos movimientos</div>
-<div class="card" id="recent"></div>
-</section>
-
-<section id="movements" class="panel">
-<div class="title">Historial de movimientos</div>
-<div class="grid">
-<div class="field"><label>Mes</label><input type="month" id="monthFilter" onchange="render()"></div>
-<div class="field"><label>Tipo</label>
-<select id="typeFilter" onchange="render()">
-<option value="">Todos</option><option>Ingreso</option><option>Gasto</option>
-<option>Transferencia</option><option>Ahorro</option><option>Pago de cuota</option><option>Ajuste</option>
-</select></div>
-</div>
-<div class="field"><input type="search" id="search" placeholder="Buscar por descripción, categoría o cuenta" oninput="render()"></div>
-<div class="card" id="movementList"></div>
-<button class="secondary full" onclick="exportCSV()">Exportar movimientos a CSV (Excel)</button>
-</section>
-
-<section id="savings" class="panel">
-<div class="title">Mis ahorros</div>
-<div class="card" id="savingsSummary"></div>
-<div class="title">Aguinaldo (S.A.C.)</div>
-<div class="card">
-<div class="muted">Se cobra dos veces al año (suele pagarse hasta el 30/6 y el 18/12). Registralo acá y una parte, o todo, va directo a tu cuenta de ahorro.</div>
-<div id="sacHistory" style="margin-top:8px"></div>
-</div>
-<button class="full" onclick="sacModal()">＋ Registrar aguinaldo</button>
-
-<div class="title">Registrar aporte o retiro</div>
-<div class="card">
-<div class="field"><label>Movimiento</label>
-<select id="savingAction"><option value="aporte">Aporte</option><option value="retiro">Retiro</option><option value="rendimiento">Interés / rendimiento</option></select></div>
-<div class="field"><label>Cuenta de ahorro</label><select id="savingAccount"></select></div>
-<div class="field"><label>Importe (ARS)</label><input id="savingAmount" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
-<div class="field"><label>Fecha</label><input id="savingDate" type="date"></div>
-<button class="full" onclick="saveSaving()">Registrar</button>
-</div>
-<div class="title">Historial de ahorros</div><div class="card" id="savingHistory"></div>
-</section>
-
-<section id="more" class="panel">
-<div class="muted" style="margin:8px 2px 2px">Acá está todo lo que configurás. Tocá una sección para abrirla.</div>
-
-<details class="acc"><summary><span>Mis cuentas<span class="count" id="cntAcc"></span></span></summary><div class="inner">
-<div id="accountsList"></div>
-<button class="full" onclick="accountModal()">＋ Agregar cuenta</button>
-</div></details>
-
-<details class="acc"><summary><span>Ingresos por trabajo<span class="count" id="cntSrc"></span></span></summary><div class="inner">
-<div class="muted" style="margin-top:10px">Cada fuente puede separar un porcentaje para ahorro cada vez que cobrás.</div>
-<div id="sources"></div>
-<button class="full" onclick="sourceModal(null)">＋ Agregar fuente de ingreso</button>
-</div></details>
-
-<details class="acc"><summary><span>Tarjetas y cuotas<span class="count" id="cntCards"></span></span></summary><div class="inner">
-<div class="title">Mis tarjetas</div>
-<div id="cards"></div>
-<button class="full" onclick="cardModal(null)">＋ Agregar tarjeta</button>
-<div class="title">Compras en cuotas</div>
-<div id="installments"></div>
-<button class="full" onclick="newInstallment()">＋ Registrar compra en cuotas</button>
-<div class="field" style="margin-top:14px"><label>¿En qué mes cuenta una compra en cuotas?</label>
-<select id="creditMode" onchange="setCreditMode(this.value)">
-<option value="installment">Cada cuota en su mes de vencimiento (recomendado)</option>
-<option value="purchase">Todo el total el mes de la compra</option>
-</select>
-<div class="muted" style="margin-top:6px">Solo cambia cómo se calculan los gastos del mes y los presupuestos. Tus saldos no se tocan.</div></div>
-</div></details>
-
-<details class="acc"><summary><span>Servicios mensuales<span class="count" id="cntSvc"></span></span></summary><div class="inner">
-<div id="services"></div>
-<button class="full" onclick="serviceModal()">＋ Agregar servicio</button>
-</div></details>
-
-<details class="acc"><summary><span>Presupuesto por categoría</span></summary><div class="inner">
-<div class="muted" style="margin:10px 0">Poné un tope mensual por categoría y mirá el avance en Inicio.</div>
-<button class="full" onclick="budgetModal()">Configurar presupuestos</button>
-</div></details>
-
-<details class="acc"><summary><span>Transferir entre cuentas</span></summary><div class="inner">
-<div class="field"><label>Desde</label><select id="transferFrom"></select></div>
-<div class="field"><label>Hacia</label><select id="transferTo"></select></div>
-<div class="field"><label>Importe</label><input id="transferAmount" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
-<button class="full" onclick="transfer()">Transferir</button>
-<div class="muted" style="margin-top:8px">Las transferencias entre tus cuentas no cuentan como ingreso ni gasto.</div>
-</div></details>
-
-<details class="acc"><summary><span>Respaldo y datos</span></summary><div class="inner">
-<p class="muted">Los datos viven solo en este dispositivo. Si borrás los datos del navegador o cambiás de celular, se pierden: exportá una copia seguido.</p>
-<div class="actions"><button id="shareBtn" class="hide" onclick="backup('share')">Compartir copia (Drive, WhatsApp…)</button><button onclick="backup('download')">Descargar copia</button><button class="secondary" onclick="document.getElementById('restore').click()">Importar copia</button></div>
-<input id="restore" class="hide" type="file" accept="application/json" onchange="restore(event)">
-<div class="muted" id="backupInfo" style="margin-top:8px"></div>
-<div class="note">La aplicación no se conecta a tus bancos ni procesa credenciales. Los saldos se actualizan manualmente.</div>
-<button class="danger full" onclick="resetAll()">Empezar de cero (borra todo)</button>
-</div></details>
-
-<div class="signature"><strong>PlataOK</strong><br>Una app creada por Rafa Velazquez<br>Tu plata, bajo control.</div>
-</section>
-</main>
-
-<div class="footer">
-<button class="secondary" onclick="tab('home')">⌂ Inicio</button>
-<button onclick="openForm('expense')">＋ Registrar</button>
-</div>
-
-<div class="overlay hide" id="setupOverlay"><div class="setup"><div id="setupBody"></div></div></div>
+<input id="restoreFile" type="file" accept="application/json" hidden>
 
 <script>
-/* ============ DATOS Y UTILIDADES ============ */
-const KEY='mcf_v2'; /* misma clave que la versión anterior: los datos existentes se conservan */
-const defaultAccounts=['Efectivo','Mercado Pago','Banco Nación','Naranja X','Personal Pay','Prex'];
-const categories={
-'Alimentación':['Supermercado','Carnicería','Verdulería','Panadería','Delivery'],
-'Transporte':['Nafta','Mantenimiento moto','Seguro','Transporte público'],
-'Ropa y cuidado personal':['Ropa','Calzado','Peluquería','Higiene'],
-'Salidas y entretenimiento':['Salidas nocturnas','Baile','Bares','Cine'],
-'Hogar y servicios':['Luz','Gas','Internet','ABL','Limpieza'],
-'Salud':['Farmacia','Consultas','Estudios'],
-'Educación':['Libros','Cursos','Materiales'],
-'Tecnología y otros':['Celular','Suscripciones','Varios']
-};
-
+/* ===== Utilidades ===== */
+const KEY='plataok2';
 const $=id=>document.getElementById(id);
 const r2=n=>Math.round((Number(n)+Number.EPSILON)*100)/100;
 const pad=n=>String(n).padStart(2,'0');
-/* Fecha LOCAL (la versión anterior usaba UTC y después de las 21 h en Argentina marcaba el día siguiente) */
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())};
-const month=()=>today().slice(0,7);
-function addMonth(iso){
-  if(!iso||!/^\d{4}-\d{2}-\d{2}$/.test(iso))return today();
-  let [y,m,d]=iso.split('-').map(Number);m++;if(m>12){m=1;y++}
-  const last=new Date(y,m,0).getDate();
-  return y+'-'+pad(m)+'-'+pad(Math.min(d,last));
-}
-function addMonths(iso,n){
-  if(!iso||!/^\d{4}-\d{2}-\d{2}$/.test(iso))return today();
-  const [y0,m0,d0]=iso.split('-').map(Number);
-  const t=(y0*12+(m0-1))+n,y=Math.floor(t/12),m=t%12+1;
-  const last=new Date(y,m,0).getDate();
-  return y+'-'+pad(m)+'-'+pad(Math.min(d0,last));
-}
-const money=n=>'$ '+Number(n||0).toLocaleString('es-AR',{minimumFractionDigits:2,maximumFractionDigits:2});
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-const same=(a,b)=>String(a)===String(b);
-const num=v=>{const n=Number(String(v).replace(',','.'));return Number.isFinite(n)?n:NaN};
+const num=v=>{const n=Number(String(v).trim().replace(',','.'));return Number.isFinite(n)?n:NaN};
+const money=n=>{n=r2(n||0);const c=Math.round(Math.abs(n)*100)%100!==0;return (n<0?'−':'')+'$ '+Math.abs(n).toLocaleString('es-AR',{minimumFractionDigits:c?2:0,maximumFractionDigits:2})};
+const MESES=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+const monthLabel=ym=>{const [y,m]=ym.split('-').map(Number);const t=MESES[m-1];return t[0].toUpperCase()+t.slice(1)+' '+y};
+const dayLabel=d=>Number(d.slice(8))+' '+MESES[Number(d.slice(5,7))-1].slice(0,3);
+const sum=a=>r2(a.reduce((s,x)=>s+Number(x.amount||0),0));
+const DEFAULT_CATS=['Comida','Servicios','Transporte','Salud','Ocio','Ropa','Otros'];
 
-const emptyDB=()=>({accounts:[],sources:[],moves:[],savings:[],services:[],installments:[],cards:[],budgets:{},meta:{}});
-let db=null;
+/* ===== Datos ===== */
+let db=null,view='home',ym=today().slice(0,7),showAll=false;
 try{
   const raw=localStorage.getItem(KEY);
-  if(raw){
-    try{db=JSON.parse(raw)}
-    catch(e){localStorage.setItem(KEY+'_corrupto',raw);alert('Los datos guardados estaban dañados. Se guardó una copia aparte y la app arranca vacía.')}
-  }
+  if(raw){try{db=JSON.parse(raw)}catch(e){localStorage.setItem(KEY+'_corrupto',raw)}}
 }catch(e){}
-if(!db||typeof db!=='object')db=emptyDB();
-
-/* MIGRACIÓN SEGURA: no borra ni reemplaza datos existentes */
 function normalize(){
-  ['accounts','sources','moves','savings','services','installments','cards'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
-  if(!db.budgets||typeof db.budgets!=='object'||Array.isArray(db.budgets))db.budgets={};
+  if(!db||typeof db!=='object')return;
+  ['jobs','cats','expenses','incomes','savings'].forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});
   if(!db.meta||typeof db.meta!=='object')db.meta={};
-  db.accounts.forEach(a=>{a.balance=Number(a.balance)||0});
-  if(!db.accounts.some(a=>a.savings))db.accounts.forEach(a=>{if(a.name==='Prex'||a.name==='Personal Pay')a.savings=true});
-  if(db.meta.creditMode!=='purchase')db.meta.creditMode='installment';
-  db.installments.forEach(x=>{
-    if(!x.id)x.id=uid();
-    if(!x.firstDate)x.firstDate=addMonths(x.nextDate||today(),-(Number(x.paid)||0));
-  });
-  db.services.forEach(s=>{if(!Array.isArray(s.payments))s.payments=[]});
+  if(!db.cats.length)db.cats=DEFAULT_CATS.slice();
 }
 normalize();
-
 function persist(){
-  try{localStorage.setItem(KEY,JSON.stringify(db));return true}
-  catch(e){alert('No se pudo guardar (almacenamiento lleno o bloqueado). Exportá una copia ahora.');return false}
+  try{localStorage.setItem(KEY,JSON.stringify(db))}
+  catch(e){alert('No se pudo guardar en este dispositivo. Exportá una copia desde Ajustes.')}
 }
-function save(){persist();render()}
+function commit(){persist();render()}
+const mainJob=()=>db.jobs.find(j=>j.main)||db.jobs[0];
+const saveJobs=()=>db.jobs.filter(j=>!j.main);
 
-const acc=name=>db.accounts.find(a=>a.name===name);
-const cardByName=name=>db.cards.find(c=>c.name===name);
-const savingAccounts=()=>db.accounts.filter(a=>a.savings);
-
-/* ============ NÚCLEO: cada movimiento guarda sus efectos (fx) sobre las cuentas ============ */
-function post(m,fx){
-  m.id=uid();m.date=m.date||today();m.amount=r2(m.amount);
-  m.fx=fx.map(e=>({a:e.a,d:r2(e.d)}));
-  m.fx.forEach(e=>{const a=acc(e.a);if(a)a.balance=r2(a.balance+e.d)});
-  db.moves.push(m);return m;
-}
-/* Efectos de un movimiento. Para movimientos viejos (sin fx) se deducen solo en los casos seguros. */
-function fxOf(m){
-  if(Array.isArray(m.fx))return m.fx;
-  if(!acc(m.account))return null;
-  const c=cardByName(m.method);
-  if(c&&c.type==='Crédito')return null;
-  if(m.type==='Ingreso'&&!Number(m.saved))return [{a:m.account,d:Number(m.amount)}];
-  if(m.type==='Gasto'&&m.category!=='Hogar y servicios'&&!(m.method||'').includes('Crédito'))return [{a:m.account,d:-Number(m.amount)}];
-  return null;
-}
-function canDelete(m){
-  if(!fxOf(m))return false;
-  if(m.credit){const x=db.installments.find(i=>same(i.id,m.instId));if(x&&x.paid>0)return false}
-  return true;
-}
-function canEdit(m){return(m.type==='Ingreso'||m.type==='Gasto')&&!m.svc&&!m.sac&&canDelete(m)}
-/* Revierte un movimiento: saldos, ahorros, pagos de servicio, cuotas */
-function undo(m){
-  const fx=fxOf(m);if(!fx||!canDelete(m))return false;
-  fx.forEach(e=>{const a=acc(e.a);if(a)a.balance=r2(a.balance-e.d)});
-  db.savings=db.savings.filter(s=>!same(s.moveId,m.id));
-  if(m.svc){const s=db.services.find(x=>x.name===m.svc);if(s)s.payments=s.payments.filter(p=>!same(p.moveId,m.id))}
-  if(m.credit&&m.instId)db.installments=db.installments.filter(i=>!same(i.id,m.instId));
-  if(m.type==='Pago de cuota'&&m.instId){
-    const x=db.installments.find(i=>same(i.id,m.instId));
-    if(x){x.paid=Math.max(0,x.paid-1);if(m.prevNext)x.nextDate=m.prevNext}
-  }
-  db.moves=db.moves.filter(x=>x!==m);
-  return true;
-}
-const instAmount=x=>x.paid===x.count-1?r2(x.total-x.amount*x.paid):x.amount;
-/* Cuota número k (0 = primera): la última absorbe los centavos de redondeo */
-const cuotaK=(x,k)=>k===x.count-1?r2(x.total-x.amount*(x.count-1)):x.amount;
-const isCreditMove=m=>!!m.credit||m.category==='Compra financiada'||(cardByName(m.method)||{}).type==='Crédito';
-/* Gastos de un mes. Modo 'installment': la compra a crédito pesa en cada mes de vencimiento de sus cuotas.
-   Modo 'purchase': pesa completa en el mes de la compra (comportamiento anterior). */
-function expenseEntries(ym){
-  const out=[];
-  db.moves.forEach(m=>{
-    if(m.type!=='Gasto'||(m.date||'').slice(0,7)!==ym)return;
-    if(db.meta.creditMode==='installment'&&isCreditMove(m))return;
-    out.push({amount:Number(m.amount)||0,category:m.category||'Sin categoría'});
+/* ===== Hojas (formularios) ===== */
+const field=(label,inner)=>'<div class="lbl">'+label+'</div>'+inner;
+function chipGroup(ov,sel,single=true){
+  const g=ov.querySelector(sel);
+  g.addEventListener('click',e=>{
+    const c=e.target.closest('.chip');if(!c)return;
+    if(single)g.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+    c.classList.toggle('on',single?true:!c.classList.contains('on'));
   });
-  if(db.meta.creditMode==='installment'){
-    db.installments.forEach(x=>{
-      for(let k=0;k<x.count;k++){
-        if(addMonths(x.firstDate,k).slice(0,7)===ym)out.push({amount:cuotaK(x,k),category:x.category||'Sin categoría'});
-      }
-    });
-  }
-  return out;
 }
-const instRemaining=x=>x.paid>=x.count?0:r2(x.total-x.amount*x.paid);
-
-/* ============ MODALES ============ */
-function modal(title,html,onOk,okText){
-  const ov=document.createElement('div');ov.className='mOv';
-  ov.innerHTML='<div class="modal"><div class="row"><b>'+esc(title)+'</b><button class="danger" data-close="1">Cerrar</button></div><div>'+html+'</div>'+(onOk?'<button class="full" data-ok="1" style="margin-top:6px">'+esc(okText||'Guardar')+'</button>':'')+'</div>';
+const chipVal=(ov,sel)=>{const c=ov.querySelector(sel+' .chip.on');return c?c.dataset.v:null};
+function sheet(o){
+  const ov=document.createElement('div');ov.className='ov';
+  ov.innerHTML='<div class="sheet" role="dialog" aria-label="'+esc(o.title)+'"><div class="sh-h"><b>'+esc(o.title)+'</b>'+(o.locked?'':'<button class="x" data-x aria-label="Cerrar">✕</button>')+'</div>'+o.html
+    +'<div class="err" id="err"></div><div class="sh-f">'+(o.danger?'<button class="ghost red" data-del>'+esc(o.danger.text)+'</button>':'')+'<button class="primary" data-ok>'+esc(o.ok||'Guardar')+'</button></div></div>';
   document.body.appendChild(ov);
-  ov.querySelector('[data-close]').onclick=()=>ov.remove();
-  const ok=ov.querySelector('[data-ok]');
-  if(ok)ok.onclick=()=>{if(onOk(ov)!==false)ov.remove()};
+  const close=()=>ov.remove();
+  ov.addEventListener('click',e=>{
+    if((e.target===ov&&!o.locked)||e.target.closest('[data-x]'))return close();
+    if(e.target.closest('[data-ok]')){
+      const msg=o.save(ov);
+      if(msg){ov.querySelector('#err').textContent=msg;return}
+      close();commit();
+    }
+    const del=e.target.closest('[data-del]');
+    if(del){
+      if(!del.dataset.sure){del.dataset.sure='1';del.textContent='Tocá de nuevo para confirmar';return}
+      o.danger.fn();close();commit();
+    }
+  });
+  if(o.init)o.init(ov);
   return ov;
 }
-const V=(ov,id)=>ov.querySelector('#'+id).value;
-const F=(label,inner)=>'<div class="field"><label>'+label+'</label>'+inner+'</div>';
-function opts(arr,sel){
-  return arr.map(x=>{
-    const v=typeof x==='object'?x.v:x,t=typeof x==='object'?x.t:x;
-    return '<option value="'+esc(v)+'"'+(String(v)===String(sel)?' selected':'')+'>'+esc(t)+'</option>';
-  }).join('');
-}
-const accNames=()=>db.accounts.map(a=>a.name);
-function fail(msg){alert(msg);return false}
 
-/* ============ INGRESOS Y GASTOS ============ */
-function saveIncome(v,editing){
-  const n=r2(v.amount);
-  if(!(n>0)||!v.date)return 'Completá importe y fecha.';
-  const src=v.source===''?{name:'Ingreso',savePct:0}:db.sources.find(s=>s.name===v.source);
-  if(!src)return 'Seleccioná una fuente de ingreso.';
-  if(!acc(v.account))return 'No se encontró la cuenta.';
-  const pct=Math.max(0,Math.min(100,Number(src.savePct)||0));
-  const saved=r2(n*pct/100);
-  const dest=src.saveAccount||(savingAccounts()[0]||{}).name;
-  if(saved>0&&!acc(dest))return 'No se encontró la cuenta de ahorro. Revisá la fuente de ingreso.';
-  if(editing&&!undo(editing))return 'No se pudo editar este movimiento.';
-  const fx=[{a:v.account,d:n-saved}];
-  if(saved>0)fx.push({a:dest,d:saved});
-  const m=post({type:'Ingreso',amount:n,description:v.desc||src.name,account:v.account,source:src.name,saved,pct,date:v.date},fx);
-  if(saved>0)db.savings.push({type:'aporte',account:dest,amount:saved,date:v.date,source:src.name,moveId:m.id});
-  return null;
+function expenseSheet(e){
+  const isNew=!e;
+  e=e||{date:today(),cat:(db.cats.includes(db.meta.lastCat)?db.meta.lastCat:db.cats[0])};
+  sheet({title:isNew?'Nuevo gasto':'Editar gasto',
+    html:field('Monto','<input class="inp big" id="f_amt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="'+esc(e.amount||'')+'">')
+      +field('Categoría','<div class="chips" id="f_cat">'+db.cats.map(c=>'<button type="button" class="chip'+(c===e.cat?' on':'')+'" data-v="'+esc(c)+'">'+esc(c)+'</button>').join('')+'</div>')
+      +field('Nota (opcional)','<input class="inp" id="f_note" placeholder="Ej: supermercado" value="'+esc(e.note||'')+'">')
+      +field('Fecha','<input class="inp" id="f_date" type="date" value="'+esc(e.date)+'">'),
+    danger:isNew?null:{text:'Eliminar',fn:()=>{db.expenses=db.expenses.filter(x=>x.id!==e.id)}},
+    init:ov=>{chipGroup(ov,'#f_cat');ov.querySelector('#f_amt').focus()},
+    save:ov=>{
+      const amount=r2(num(ov.querySelector('#f_amt').value)),date=ov.querySelector('#f_date').value,cat=chipVal(ov,'#f_cat');
+      if(!(amount>0))return 'Ingresá el monto.';
+      if(!date)return 'Elegí la fecha.';
+      if(!cat)return 'Elegí una categoría.';
+      const data={amount,date,cat,note:ov.querySelector('#f_note').value.trim()};
+      if(isNew)db.expenses.push({id:uid(),...data});else Object.assign(e,data);
+      db.meta.lastCat=cat;ym=date.slice(0,7);view='home';
+      return null;
+    }});
 }
-function saveExpense(v,editing){
-  const n=r2(v.amount);
-  if(!(n>0)||!v.date)return 'Completá importe y fecha.';
-  const card=String(v.method).startsWith('card:')?cardByName(v.method.slice(5)):null;
-  const credit=!!card&&card.type==='Crédito';
-  let count=1,first=v.date;
-  if(credit){
-    count=parseInt(v.count,10);
-    if(!(count>=1&&count<=60))return 'La cantidad de cuotas debe estar entre 1 y 60.';
-    first=v.first||v.date;
-  }else if(!acc(v.account))return 'Elegí la cuenta de donde sale el dinero.';
-  if(editing&&!undo(editing))return 'No se pudo editar este movimiento.';
-  const base={type:'Gasto',amount:n,description:v.desc||v.sub,category:v.category,subcategory:v.sub,kind:v.kind,date:v.date};
-  if(credit){
-    const id=uid();
-    db.installments.push({id,name:v.desc||v.sub,provider:card.name,total:n,count,paid:0,amount:r2(n/count),nextDate:first,firstDate:first,category:v.category,subcategory:v.sub});
-    post({...base,method:card.name,account:card.name,credit:true,instId:id},[]);
+function incomeSheet(e){
+  const isNew=!e;e=e||{date:today()};
+  const j=mainJob();
+  sheet({title:isNew?'Cobré de '+j.name:'Editar cobro',
+    html:field('Monto cobrado','<input class="inp big" id="f_amt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="'+esc(e.amount||'')+'">')
+      +field('Fecha','<input class="inp" id="f_date" type="date" value="'+esc(e.date)+'">')
+      +field('Nota (opcional)','<input class="inp" id="f_note" placeholder="Ej: sueldo, horas extra" value="'+esc(e.note||'')+'">'),
+    danger:isNew?null:{text:'Eliminar',fn:()=>{db.incomes=db.incomes.filter(x=>x.id!==e.id)}},
+    init:ov=>ov.querySelector('#f_amt').focus(),
+    save:ov=>{
+      const amount=r2(num(ov.querySelector('#f_amt').value)),date=ov.querySelector('#f_date').value;
+      if(!(amount>0))return 'Ingresá el monto.';
+      if(!date)return 'Elegí la fecha.';
+      const data={amount,date,note:ov.querySelector('#f_note').value.trim()};
+      if(isNew)db.incomes.push({id:uid(),...data});else Object.assign(e,data);
+      ym=date.slice(0,7);view='home';return null;
+    }});
+}
+function savingSheet(job,sign,e){
+  const isNew=!e;
+  if(e)sign=e.amount<0?-1:1;
+  e=e||{date:today()};
+  sheet({title:(isNew?'':'Editar · ')+job.name,
+    html:field('¿Qué hiciste?','<div class="chips" id="f_kind"><button type="button" class="chip'+(sign>0?' on':'')+'" data-v="1">Ahorré</button><button type="button" class="chip'+(sign<0?' on':'')+'" data-v="-1">Saqué plata</button></div>')
+      +field('Monto','<input class="inp big" id="f_amt" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" value="'+esc(e.amount?Math.abs(e.amount):'')+'">')
+      +field('Fecha','<input class="inp" id="f_date" type="date" value="'+esc(e.date)+'">')
+      +field('Nota (opcional)','<input class="inp" id="f_note" placeholder="Ej: aguinaldo, plazo fijo" value="'+esc(e.note||'')+'">'),
+    danger:isNew?null:{text:'Eliminar',fn:()=>{db.savings=db.savings.filter(x=>x.id!==e.id)}},
+    init:ov=>{chipGroup(ov,'#f_kind');ov.querySelector('#f_amt').focus()},
+    save:ov=>{
+      const abs=r2(num(ov.querySelector('#f_amt').value)),date=ov.querySelector('#f_date').value,k=Number(chipVal(ov,'#f_kind'));
+      if(!(abs>0))return 'Ingresá el monto.';
+      if(!date)return 'Elegí la fecha.';
+      const data={jobId:job.id,amount:r2(abs*k),date,note:ov.querySelector('#f_note').value.trim()};
+      if(isNew)db.savings.push({id:uid(),...data});else Object.assign(e,data);
+      return null;
+    }});
+}
+function jobSheet(job){
+  const isNew=!job;
+  const canDelete=job&&!job.main&&!db.savings.some(s=>s.jobId===job.id);
+  sheet({title:isNew?'Nuevo trabajo de ahorro':(job.main?'Trabajo principal':'Trabajo de ahorro'),
+    html:field('Nombre','<input class="inp" id="f_name" placeholder="Ej: Clínica" value="'+esc(job?job.name:'')+'">')
+      +(job&&!job.main&&!canDelete?'<div class="muted" style="margin-top:10px">Para eliminarlo primero borrá sus movimientos de ahorro.</div>':''),
+    danger:canDelete?{text:'Eliminar',fn:()=>{db.jobs=db.jobs.filter(j=>j.id!==job.id)}}:null,
+    init:ov=>ov.querySelector('#f_name').focus(),
+    save:ov=>{
+      const name=ov.querySelector('#f_name').value.trim();
+      if(!name)return 'Poné un nombre.';
+      if(db.jobs.some(j=>j!==job&&j.name.toLowerCase()===name.toLowerCase()))return 'Ya tenés un trabajo con ese nombre.';
+      if(isNew)db.jobs.push({id:uid(),name,main:false});else job.name=name;
+      return null;
+    }});
+}
+function catSheet(name){
+  const isNew=name===undefined;
+  sheet({title:isNew?'Nueva categoría':'Editar categoría',
+    html:field('Nombre','<input class="inp" id="f_name" placeholder="Ej: Mascotas" value="'+esc(isNew?'':name)+'">')
+      +(isNew?'':'<div class="muted" style="margin-top:10px">Si la eliminás, sus gastos pasan a “Otros”.</div>'),
+    danger:(!isNew&&db.cats.length>1)?{text:'Eliminar',fn:()=>{
+      db.cats=db.cats.filter(c=>c!==name);
+      if(db.expenses.some(x=>x.cat===name)){
+        if(!db.cats.includes('Otros'))db.cats.push('Otros');
+        db.expenses.forEach(x=>{if(x.cat===name)x.cat='Otros'});
+      }
+    }}:null,
+    init:ov=>ov.querySelector('#f_name').focus(),
+    save:ov=>{
+      const n=ov.querySelector('#f_name').value.trim();
+      if(!n)return 'Poné un nombre.';
+      if(db.cats.some(c=>c!==name&&c.toLowerCase()===n.toLowerCase()))return 'Esa categoría ya existe.';
+      if(isNew)db.cats.push(n);
+      else{db.cats[db.cats.indexOf(name)]=n;db.expenses.forEach(x=>{if(x.cat===name)x.cat=n});if(db.meta.lastCat===name)db.meta.lastCat=n}
+      return null;
+    }});
+}
+function setupSheet(){
+  sheet({title:'Armemos tu PlataOK',locked:true,ok:'Empezar',
+    html:'<p class="muted" style="margin:4px 0 0">Poné el nombre de tus trabajos. Podés cambiarlos después.</p>'
+      +field('Trabajo principal <span class="muted">(de acá hacés compras y pagás servicios)</span>','<input class="inp" id="s_main" placeholder="Ej: Hospital">')
+      +field('Trabajo de ahorro 1','<input class="inp" id="s_a" placeholder="Ej: Clínica">')
+      +field('Trabajo de ahorro 2','<input class="inp" id="s_b" placeholder="Ej: Panadería">'),
+    init:ov=>ov.querySelector('#s_main').focus(),
+    save:ov=>{
+      const v=id=>ov.querySelector(id).value.trim();
+      db={jobs:[{id:uid(),name:v('#s_main')||'Trabajo principal',main:true},{id:uid(),name:v('#s_a')||'Ahorro 1',main:false},{id:uid(),name:v('#s_b')||'Ahorro 2',main:false}],
+        cats:DEFAULT_CATS.slice(),expenses:[],incomes:[],savings:[],meta:{created:Date.now()}};
+      return null;
+    }});
+}
+
+/* ===== Pantallas ===== */
+function renderHome(){
+  const exps=db.expenses.filter(x=>x.date.slice(0,7)===ym),incs=db.incomes.filter(x=>x.date.slice(0,7)===ym);
+  const spent=sum(exps),got=sum(incs),left=r2(got-spent),nowYm=today().slice(0,7);
+  const used=db.expenses.length+db.savings.length+db.incomes.length;
+  const days=db.meta.lastBackup?Math.floor((Date.now()-db.meta.lastBackup)/864e5):null;
+  let h='';
+  if(used>=5&&(days===null||days>=14))h+='<div class="banner"><b>Guardá una copia</b><br>'+(days===null?'Todavía no exportaste ninguna copia.':'Hace '+days+' días que no exportás una copia.')+' Tus datos están solo en este celular.<br><button data-a="backup">Guardar copia ahora</button></div>';
+  h+='<div class="mnav"><button data-a="prev" aria-label="Mes anterior">‹</button><b>'+monthLabel(ym)+'</b><button data-a="next" aria-label="Mes siguiente"'+(ym>=nowYm?' disabled':'')+'>›</button></div>';
+  if(got>0){
+    const pct=Math.min(100,spent/got*100);
+    h+='<div class="hero'+(left<0?' neg':'')+'"><div class="hl">Me queda</div><div class="hv">'+money(left)+'</div><div class="hbar"><i style="width:'+pct.toFixed(0)+'%"></i></div>'
+      +'<div class="hrow"><div><small>Cobré</small><b>'+money(got)+'</b></div><div><small>Gasté</small><b>'+money(spent)+'</b></div></div></div>';
   }else{
-    post({...base,method:card?card.name:v.method,account:v.account},[{a:v.account,d:-n}]);
+    h+='<div class="hero"><div class="hl">Gasté este mes</div><div class="hv">'+money(spent)+'</div><div class="hint">Cargá lo que cobraste de '+esc(mainJob().name)+' para ver cuánto te queda.</div></div>';
   }
-  return null;
-}
-function openForm(type,editing,preferCredit){
-  if(!db.accounts.length){startSetup();return}
-  const isInc=type==='income',e=editing||{};
-  const cardOpts=db.cards.map(c=>({v:'card:'+c.name,t:c.name+' ('+c.type+')'}));
-  const methodOpts=[{v:'Efectivo',t:'Efectivo'},{v:'Transferencia',t:'Transferencia'},{v:'Débito sin tarjeta',t:'Débito sin tarjeta'},...cardOpts];
-  let selMethod=e.credit?'card:'+e.method:(cardByName(e.method)?'card:'+e.method:(e.method||'Efectivo'));
-  if(preferCredit){const c=db.cards.find(c=>c.type==='Crédito');if(c)selMethod='card:'+c.name}
-  let html;
-  if(isInc){
-    html=F('Fuente de ingreso','<select id="m_src">'+opts([{v:'',t:'Otro ingreso (sin ahorro automático)'},...db.sources.map(s=>({v:s.name,t:s.name}))],e.source!==undefined?e.source:(db.sources[0]?db.sources[0].name:''))+'</select>')
-      +F('Importe (ARS)','<input id="m_amt" type="number" min="0.01" step="0.01" inputmode="decimal" value="'+esc(e.amount??'')+'">')
-      +F('Fecha','<input id="m_date" type="date" value="'+esc(e.date||today())+'">')
-      +F('Cuenta donde recibiste el dinero','<select id="m_acc">'+opts(accNames(),e.account)+'</select>')
-      +'<div class="note info" id="m_prev"></div>'
-      +F('Descripción','<input id="m_desc" value="'+esc(e.description||'')+'" placeholder="Detalle opcional">');
-  }else{
-    html=F('Tipo','<select id="m_kind">'+opts(['Personal','Hogar'],e.kind)+'</select>')
-      +F('Categoría','<select id="m_cat">'+opts(Object.keys(categories),e.category)+'</select>')
-      +F('Subcategoría','<select id="m_sub"></select>')
-      +F('Medio de pago','<select id="m_method">'+opts(methodOpts,selMethod)+'</select>')
-      +'<div id="m_accWrap">'+F('Cuenta de donde sale el dinero','<select id="m_acc">'+opts(accNames(),e.account)+'</select>')+'</div>'
-      +'<div id="m_creditWrap" class="hide"><div class="grid">'
-        +F('Cuotas','<input id="m_count" type="number" min="1" max="60" step="1" inputmode="numeric" value="1">')
-        +F('Primer vencimiento','<input id="m_first" type="date">')
-      +'</div></div>'
-      +'<div class="note" id="m_note"></div>'
-      +F('Importe total (ARS)','<input id="m_amt" type="number" min="0.01" step="0.01" inputmode="decimal" value="'+esc(e.amount??'')+'">')
-      +F('Fecha','<input id="m_date" type="date" value="'+esc(e.date||today())+'">')
-      +F('Descripción','<input id="m_desc" value="'+esc(e.description||'')+'" placeholder="Detalle opcional">');
+  h+='<button class="btn" data-a="income">＋ Cobré de '+esc(mainJob().name)+'</button>';
+
+  const by={};exps.forEach(x=>{by[x.cat]=r2((by[x.cat]||0)+x.amount)});
+  const cats=Object.keys(by).sort((a,b)=>by[b]-by[a]);
+  h+='<h2>En qué gasté</h2><div class="card">'+(cats.length?cats.map(c=>'<div class="cat"><div class="top"><span>'+esc(c)+'</span><b>'+money(by[c])+'</b></div><div class="bar"><i style="width:'+Math.max(3,by[c]/spent*100).toFixed(0)+'%"></i></div></div>').join(''):'<div class="empty">Todavía no cargaste gastos en este mes.<br>Tocá <b>＋ Gasto</b> para empezar.</div>')+'</div>';
+
+  if(exps.length){
+    const list=exps.map((x,i)=>({x,i})).sort((a,b)=>b.x.date.localeCompare(a.x.date)||b.i-a.i).map(o=>o.x);
+    const shown=showAll?list:list.slice(0,10);
+    h+='<h2>Gastos del mes</h2><div class="card">'+shown.map(x=>'<button class="item" data-a="editExp" data-id="'+esc(x.id)+'"><span>'+esc(x.note||x.cat)+'<small>'+dayLabel(x.date)+' · '+esc(x.cat)+'</small></span><b>'+money(x.amount)+'</b></button>').join('')+'</div>';
+    if(list.length>10)h+='<button class="btn" data-a="more">'+(showAll?'Ver menos':'Ver los '+list.length+' gastos')+'</button>';
   }
-  const ov=modal((editing?'Editar ':'Registrar ')+(isInc?'ingreso':'gasto'),html,ov=>{
-    const err=isInc
-      ?saveIncome({source:V(ov,'m_src'),amount:num(V(ov,'m_amt')),date:V(ov,'m_date'),account:V(ov,'m_acc'),desc:V(ov,'m_desc').trim()},editing)
-      :saveExpense({kind:V(ov,'m_kind'),category:V(ov,'m_cat'),sub:V(ov,'m_sub'),method:V(ov,'m_method'),account:V(ov,'m_acc'),count:V(ov,'m_count'),first:V(ov,'m_first'),amount:num(V(ov,'m_amt')),date:V(ov,'m_date'),desc:V(ov,'m_desc').trim()},editing);
-    if(err)return fail(err);
-    save();
-  },'Guardar movimiento');
-  if(isInc){
-    const upd=()=>{
-      const s=db.sources.find(x=>x.name===V(ov,'m_src')),n=num(V(ov,'m_amt'));
-      if(!(n>0)){ov.querySelector('#m_prev').textContent='Ingresá el importe para ver cuánto se separa para ahorro.';return}
-      if(!s){ov.querySelector('#m_prev').textContent='Este ingreso no separa ahorro automático.';return}
-      const pct=Math.max(0,Math.min(100,Number(s.savePct)||0)),sv=r2(n*pct/100);
-      ov.querySelector('#m_prev').textContent=sv>0?'Se separan '+money(sv)+' ('+pct+'%) hacia '+(s.saveAccount||(savingAccounts()[0]||{}).name||'ahorro')+' y '+money(n-sv)+' quedan en la cuenta elegida.':'Esta fuente no separa ahorro automático.';
-    };
-    ['m_src','m_amt'].forEach(id=>{ov.querySelector('#'+id).oninput=upd;ov.querySelector('#'+id).onchange=upd});upd();
-  }else{
-    const cat=ov.querySelector('#m_cat'),sub=ov.querySelector('#m_sub'),method=ov.querySelector('#m_method');
-    const fill=sel=>{sub.innerHTML=opts(categories[cat.value]||[],sel)};
-    cat.onchange=()=>fill();fill(e.subcategory);
-    const upd=()=>{
-      const v=method.value,c=v.startsWith('card:')?cardByName(v.slice(5)):null,credit=!!c&&c.type==='Crédito';
-      ov.querySelector('#m_accWrap').classList.toggle('hide',credit);
-      ov.querySelector('#m_creditWrap').classList.toggle('hide',!credit);
-      ov.querySelector('#m_note').textContent=credit
-        ?'Compra con crédito: se registra el total como gasto y se arma el plan de cuotas (1 cuota = pago único).'
-        :'El gasto se descontará de la cuenta seleccionada.';
-      if(credit&&!ov.querySelector('#m_first').value)ov.querySelector('#m_first').value=addMonth(V(ov,'m_date'));
-    };
-    method.onchange=upd;upd();
-    if(e.credit){const x=db.installments.find(i=>same(i.id,e.instId));if(x){ov.querySelector('#m_count').value=x.count;ov.querySelector('#m_first').value=x.nextDate||''}}
+  if(incs.length){
+    h+='<h2>Cobros del mes</h2><div class="card">'+[...incs].sort((a,b)=>b.date.localeCompare(a.date)).map(x=>'<button class="item" data-a="editInc" data-id="'+esc(x.id)+'"><span>'+esc(x.note||'Cobro')+'<small>'+dayLabel(x.date)+'</small></span><b>'+money(x.amount)+'</b></button>').join('')+'</div>';
   }
+  $('home').innerHTML=h;
 }
-
-/* ============ MOVIMIENTOS: editar / eliminar ============ */
-function editMove(id){
-  const m=db.moves.find(x=>same(x.id,id));if(!m)return alert('No se encontró el movimiento.');
-  if(!canEdit(m))return alert('Este movimiento no se puede editar desde aquí.');
-  openForm(m.type==='Ingreso'?'income':'expense',m);
-}
-function deleteMove(id){
-  const m=db.moves.find(x=>same(x.id,id));if(!m)return alert('No se encontró el movimiento.');
-  if(!canDelete(m))return alert('Este movimiento está protegido (es anterior a esta versión o tiene cuotas pagadas) y no se puede eliminar desde aquí.');
-  if(!confirm('¿Eliminar este movimiento? Se corrigen también los saldos y los registros asociados.'))return;
-  if(undo(m))save();
-}
-function moveHTML(m){
-  const sign=m.type==='Ingreso'?'+':m.type==='Gasto'?'−':'';
-  const cls=m.type==='Ingreso'?'green':m.type==='Gasto'?'red':'';
-  const extra=m.category?'<div class="muted">'+esc(m.kind||'')+' · '+esc(m.category)+(m.subcategory?' / '+esc(m.subcategory):'')+'</div>':'';
-  const sv=m.type==='Ingreso'&&Number(m.saved)>0?'<div class="muted">Ahorro separado: '+money(m.saved)+'</div>':'';
-  const btns=[];
-  if(canEdit(m))btns.push('<button class="secondary" data-act="edit" data-id="'+esc(m.id)+'">Editar</button>');
-  if(canDelete(m))btns.push('<button class="danger" data-act="del" data-id="'+esc(m.id)+'">Eliminar</button>');
-  return '<div class="item"><div class="row"><div><b>'+esc(m.description||m.type)+'</b><div class="muted">'+esc(m.date)+' · '+esc(m.type)+' · '+esc(m.account||'')+'</div>'+extra+sv+'</div><b class="'+cls+'">'+sign+money(m.amount)+'</b></div>'
-    +(btns.length?'<div class="actions" style="margin-top:7px">'+btns.join('')+'</div>':'<div class="muted" style="font-size:11px;margin-top:6px">Movimiento protegido</div>')+'</div>';
-}
-const sortedMoves=()=>[...db.moves].reverse().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-
-/* ============ AHORROS ============ */
-function saveSaving(){
-  const type=$('savingAction').value,a=$('savingAccount').value,n=r2(num($('savingAmount').value)),date=$('savingDate').value||today();
-  if(!(n>0))return alert('Ingresá un importe válido.');
-  if(!acc(a))return alert('No hay una cuenta de ahorro seleccionada. Marcá una en Más › Cuentas.');
-  const m=post({type:'Ahorro',amount:n,description:(type==='aporte'?'Aporte':type==='retiro'?'Retiro':'Rendimiento')+' de ahorro',account:a,date},[{a,d:type==='retiro'?-n:n}]);
-  db.savings.push({type,account:a,amount:n,date,moveId:m.id});
-  $('savingAmount').value='';save();
-}
-
-/* ============ AGUINALDO (S.A.C.) ============ */
-const sacKey=d=>String(d).slice(0,4)+(Number(String(d).slice(5,7))<=6?'-S1':'-S2');
-const sacLabel=k=>{const [y,s]=k.split('-');return (s==='S1'?'1.er semestre ':'2.º semestre ')+y};
-/* S.A.C. = 50 % de la mejor remuneración mensual del semestre (proporcional a los meses trabajados). Neto estimado: 17 % de aportes. */
-function sacEstimate(best,months){
-  const gross=r2(best/12*months);
-  return {gross,net:r2(gross*0.83)};
-}
-function saveSAC(v){
-  const n=r2(v.amount),pct=Number(v.pct);
-  if(!(n>0)||!v.date)return 'Completá el importe y la fecha.';
-  if(!Number.isFinite(pct)||pct<0||pct>100)return 'El porcentaje de ahorro debe estar entre 0 y 100.';
-  if(!acc(v.account))return 'Elegí la cuenta donde cobraste.';
-  const saved=r2(n*pct/100);
-  if(saved>0&&!acc(v.dest))return 'Elegí la cuenta de ahorro.';
-  const fx=[{a:v.account,d:n-saved}];
-  if(saved>0)fx.push({a:v.dest,d:saved});
-  const m=post({type:'Ingreso',amount:n,description:'Aguinaldo (S.A.C.) '+sacLabel(v.sem)+(v.source?' · '+v.source:''),account:v.account,source:v.source||'Aguinaldo',saved,pct,sac:true,sem:v.sem,date:v.date},fx);
-  if(saved>0)db.savings.push({type:'aporte',account:v.dest,amount:saved,date:v.date,source:'Aguinaldo',moveId:m.id});
-  db.meta.sacPct=pct;if(v.dest)db.meta.sacDest=v.dest;
-  return null;
-}
-function sacModal(){
-  if(!db.accounts.length)return alert('Primero agregá una cuenta.');
-  const t=today(),y=Number(t.slice(0,4));
-  const sems=[{v:y+'-S1',t:'1.er semestre '+y+' (ene–jun)'},{v:y+'-S2',t:'2.º semestre '+y+' (jul–dic)'},{v:(y-1)+'-S2',t:'2.º semestre '+(y-1)}];
-  const sa=savingAccounts(),destNames=(sa.length?sa:db.accounts).map(a=>a.name);
-  const pct0=db.meta.sacPct!==undefined?db.meta.sacPct:100;
-  const html=F('Semestre','<select id="m_sem">'+opts(sems,sacKey(t))+'</select>')
-    +(db.sources.length?F('Trabajo','<select id="m_src">'+opts(db.sources.map(s=>s.name))+'</select>'):'')
-    +'<div class="note info"><b>Calculadora (opcional)</b><br>Si todavía no cobraste, estimá el monto con tu mejor sueldo bruto del semestre.</div>'
-    +'<div class="grid">'+F('Mejor sueldo bruto mensual','<input id="m_best" type="number" min="0" step="0.01" inputmode="decimal">')
-    +F('Meses trabajados (1 a 6)','<input id="m_months" type="number" min="1" max="6" step="1" inputmode="numeric" value="6">')+'</div>'
-    +'<div class="muted" id="m_est">Ingresá tu mejor sueldo para ver el estimado.</div>'
-    +'<button class="secondary full hide" id="m_use" style="margin:8px 0">Usar el neto estimado</button>'
-    +F('Importe neto cobrado (ARS)','<input id="m_amt" type="number" min="0.01" step="0.01" inputmode="decimal">')
-    +F('Fecha de cobro','<input id="m_date" type="date" value="'+t+'">')
-    +F('Cuenta donde cobraste','<select id="m_acc">'+opts(accNames())+'</select>')
-    +'<div class="grid">'+F('% a ahorrar','<input id="m_pct" type="number" min="0" max="100" step="1" inputmode="decimal" value="'+esc(pct0)+'">')
-    +F('Cuenta de ahorro','<select id="m_dest">'+opts(destNames,db.meta.sacDest&&destNames.includes(db.meta.sacDest)?db.meta.sacDest:destNames[0])+'</select>')+'</div>'
-    +'<div class="note info" id="m_prev"></div>';
-  const ov=modal('Registrar aguinaldo',html,ov=>{
-    const v={sem:V(ov,'m_sem'),source:db.sources.length?V(ov,'m_src'):'',amount:num(V(ov,'m_amt')),date:V(ov,'m_date'),account:V(ov,'m_acc'),pct:num(V(ov,'m_pct')),dest:V(ov,'m_dest')};
-    const dup=db.moves.some(m=>m.sac&&m.sem===v.sem&&(m.source||'')===(v.source||'Aguinaldo')||m.sac&&m.sem===v.sem&&v.source&&m.description.endsWith(' · '+v.source));
-    if(dup&&!confirm('Ya registraste un aguinaldo de '+sacLabel(v.sem)+(v.source?' para '+v.source:'')+'. ¿Registrar otro igual?'))return false;
-    const err=saveSAC(v);if(err)return fail(err);
-    save();
-  },'Registrar aguinaldo');
-  const est=()=>{
-    const best=num(V(ov,'m_best')),months=Math.max(1,Math.min(6,parseInt(V(ov,'m_months'),10)||6));
-    const use=ov.querySelector('#m_use');
-    if(!(best>0)){ov.querySelector('#m_est').textContent='Ingresá tu mejor sueldo para ver el estimado.';use.classList.add('hide');return}
-    const e=sacEstimate(best,months);
-    ov.querySelector('#m_est').textContent='Bruto estimado: '+money(e.gross)+' · neto estimado (−17 % de aportes): '+money(e.net)+'. Es una referencia para quien está en relación de dependencia: confirmá el neto en tu recibo.';
-    use.classList.remove('hide');use.dataset.net=e.net;
-  };
-  const prev=()=>{
-    const n=num(V(ov,'m_amt')),pct=num(V(ov,'m_pct')),box=ov.querySelector('#m_prev');
-    if(!(n>0)||!Number.isFinite(pct)||pct<0||pct>100){box.textContent='Ingresá el importe y el porcentaje para ver el reparto.';return}
-    const sv=r2(n*pct/100);
-    box.textContent=sv>0?'Van '+money(sv)+' ('+pct+' %) a '+V(ov,'m_dest')+' y '+money(n-sv)+' quedan en '+V(ov,'m_acc')+'.':'Todo el aguinaldo queda en '+V(ov,'m_acc')+'.';
-  };
-  ['m_best','m_months'].forEach(id=>ov.querySelector('#'+id).oninput=est);
-  ['m_amt','m_pct','m_dest','m_acc'].forEach(id=>{const el=ov.querySelector('#'+id);el.oninput=prev;el.onchange=prev});
-  ov.querySelector('#m_use').onclick=e=>{ov.querySelector('#m_amt').value=e.currentTarget.dataset.net;prev()};
-  est();prev();
-}
-function sacBanner(){
-  const t=today(),mo=Number(t.slice(5,7));
-  if(mo!==6&&mo!==12)return '';
-  const key=sacKey(t);
-  if(db.moves.some(m=>m.sac&&m.sem===key))return '';
-  return '<div class="banner"><b>Se acerca el aguinaldo</b><div class="muted" style="color:#6B5426">Todavía no cargaste el de '+sacLabel(key)+'. Suele pagarse hasta el '+(mo===6?'30/6':'18/12')+'.</div><button onclick="tab(\'savings\');sacModal()">Registrar aguinaldo</button></div>';
-}
-
-/* ============ TRANSFERENCIAS ============ */
-function transfer(){
-  const f=$('transferFrom').value,t=$('transferTo').value,n=r2(num($('transferAmount').value));
-  if(f===t||!(n>0)||!acc(f)||!acc(t))return alert('Elegí dos cuentas distintas e importe válido.');
-  post({type:'Transferencia',amount:n,description:f+' → '+t,account:f+' / '+t,date:today()},[{a:f,d:-n},{a:t,d:n}]);
-  $('transferAmount').value='';save();
-}
-
-/* ============ CUENTAS ============ */
-function accountModal(){
-  modal('Agregar cuenta',
-    F('Nombre','<input id="m_name" placeholder="Ej: Ualá">')
-    +F('Saldo inicial (ARS)','<input id="m_bal" type="number" step="0.01" inputmode="decimal" value="0">')
-    +'<label style="display:flex;gap:8px;align-items:center;font-size:13px;margin:8px 0"><input type="checkbox" id="m_sav"> Es una cuenta de ahorro</label>',
-  ov=>{
-    const name=V(ov,'m_name').trim(),bal=num(V(ov,'m_bal'))||0;
-    if(!name)return fail('Ingresá un nombre.');
-    if(acc(name)||cardByName(name))return fail('Ya existe una cuenta o tarjeta con ese nombre.');
-    db.accounts.push({name,balance:0,savings:ov.querySelector('#m_sav').checked});
-    if(bal!==0)post({type:'Ajuste',amount:Math.abs(bal),description:'Saldo inicial',account:name,date:today()},[{a:name,d:bal}]);
-    save();
-  },'Agregar');
-}
-function adjustModal(name){
-  const a=acc(name);if(!a)return;
-  modal('Ajustar saldo · '+name,
-    '<div class="muted">Saldo en la app: <b>'+money(a.balance)+'</b>. Ingresá el saldo real y la app registra la diferencia como un ajuste (no cuenta como ingreso ni gasto).</div>'
-    +F('Saldo real (ARS)','<input id="m_real" type="number" step="0.01" inputmode="decimal" value="'+a.balance+'">'),
-  ov=>{
-    const real=num(V(ov,'m_real'));if(!Number.isFinite(real))return fail('Importe inválido.');
-    const d=r2(real-a.balance);if(d===0)return;
-    post({type:'Ajuste',amount:Math.abs(d),description:'Ajuste de saldo ('+(d>0?'+':'−')+money(Math.abs(d))+')',account:name,date:today()},[{a:name,d}]);
-    save();
-  },'Ajustar');
-}
-
-/* ============ PRESUPUESTOS ============ */
-function budgetModal(){
-  const cats=Object.keys(categories);
-  modal('Presupuesto mensual por categoría',
-    '<div class="muted">Dejá vacío o en 0 las categorías sin tope.</div>'+cats.map((c,i)=>F(esc(c),'<input id="b_'+i+'" type="number" min="0" step="1" inputmode="decimal" value="'+esc(db.budgets[c]||'')+'">')).join(''),
-  ov=>{
-    cats.forEach((c,i)=>{const n=num(V(ov,'b_'+i));if(n>0)db.budgets[c]=r2(n);else delete db.budgets[c]});
-    save();
+function renderAhorro(){
+  const jobs=saveJobs();
+  let h='<h2 style="margin-top:6px">Mis ahorros</h2>';
+  if(!jobs.length)h+='<div class="card empty">No tenés trabajos de ahorro. Agregalos en Ajustes.</div>';
+  jobs.forEach(j=>{
+    const list=db.savings.filter(s=>s.jobId===j.id),total=sum(list),mo=sum(list.filter(s=>s.date.slice(0,7)===today().slice(0,7)));
+    const recent=list.map((x,i)=>({x,i})).sort((a,b)=>b.x.date.localeCompare(a.x.date)||b.i-a.i).slice(0,6).map(o=>o.x);
+    h+='<div class="card sv" style="margin-bottom:12px"><div class="name">'+esc(j.name)+'</div><div class="muted">Ahorrado</div><div class="big">'+money(total)+'</div><div class="muted">Este mes: '+(mo>0?'+':'')+money(mo)+'</div>'
+      +'<div class="acts"><button class="btn primary" data-a="save" data-id="'+esc(j.id)+'" data-s="1">＋ Ahorré</button><button class="btn" data-a="save" data-id="'+esc(j.id)+'" data-s="-1">− Saqué</button></div>'
+      +(recent.length?'<div style="margin-top:8px">'+recent.map(x=>'<button class="item" data-a="editSav" data-id="'+esc(x.id)+'"><span>'+esc(x.note||(x.amount<0?'Retiro':'Ahorro'))+'<small>'+dayLabel(x.date)+'</small></span><b class="'+(x.amount<0?'over':'')+'">'+(x.amount>0?'+':'')+money(x.amount)+'</b></button>').join('')+'</div>':'')+'</div>';
   });
+  $('ahorro').innerHTML=h;
+}
+function renderAjustes(){
+  const days=db.meta.lastBackup?Math.floor((Date.now()-db.meta.lastBackup)/864e5):null;
+  const canShare=canShareFiles();
+  let h='<h2 style="margin-top:6px">Mis trabajos</h2><div class="card">'
+    +db.jobs.map(j=>'<button class="item" data-a="editJob" data-id="'+esc(j.id)+'"><span>'+esc(j.name)+'<span class="tag">'+(j.main?'principal · gastos':'ahorro')+'</span></span><span class="muted">Editar</span></button>').join('')+'</div>'
+    +'<button class="btn" data-a="newJob">＋ Agregar trabajo de ahorro</button>'
+    +'<h2>Categorías de gastos</h2><div class="card">'+db.cats.map(c=>'<button class="item" data-a="editCat" data-c="'+esc(c)+'"><span>'+esc(c)+'</span><span class="muted">Editar</span></button>').join('')+'</div>'
+    +'<button class="btn" data-a="newCat">＋ Agregar categoría</button>'
+    +'<h2>Copia de seguridad</h2><div class="card"><div class="muted">Tus datos están solo en este celular. Si borrás los datos del navegador o cambiás de teléfono, se pierden. Guardá una copia de vez en cuando.</div>'
+    +(canShare?'<button class="btn primary" data-a="share">Compartir copia (Drive, WhatsApp…)</button>':'')
+    +'<button class="btn'+(canShare?'':' primary')+'" data-a="backup">Descargar copia</button><button class="btn" data-a="restore">Importar copia</button>'
+    +'<div class="muted" style="margin-top:10px">'+(days===null?'Todavía no exportaste ninguna copia.':'Última copia: hace '+days+(days===1?' día.':' días.'))+'</div></div>'
+    +'<button class="btn danger" data-a="reset" style="margin-top:22px">Empezar de cero</button>'
+    +'<div class="sig">PlataOK · una app creada por Rafa Velazquez</div>';
+  $('ajustes').innerHTML=h;
+}
+function render(){
+  if(!db)return;
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!==view);
+  document.querySelectorAll('.nb').forEach(b=>b.classList.toggle('on',b.dataset.v===view));
+  if(view==='home')renderHome();else if(view==='ahorro')renderAhorro();else renderAjustes();
+  window.scrollTo(0,0);
 }
 
-/* ============ FUENTES DE INGRESO ============ */
-function sourceModal(i){
-  const s=i===null?{name:'',savePct:0}:db.sources[i];if(!s)return;
-  const names=(savingAccounts().length?savingAccounts():db.accounts).map(a=>a.name);
-  modal(i===null?'Nueva fuente de ingreso':'Editar fuente',
-    F('Nombre','<input id="m_name" value="'+esc(s.name)+'">')
-    +F('Porcentaje a ahorrar (0 a 100)','<input id="m_pct" type="number" min="0" max="100" step="1" inputmode="decimal" value="'+esc(s.savePct)+'">')
-    +F('Cuenta donde guardar el ahorro','<select id="m_dest">'+opts(names,s.saveAccount||names[0])+'</select>')
-    +(i!==null?'<button class="danger full" data-act="delSource" data-id="'+i+'" style="margin-top:6px">Eliminar fuente</button>':''),
-  ov=>{
-    const name=V(ov,'m_name').trim(),pct=num(V(ov,'m_pct'));
-    if(!name)return fail('Ingresá un nombre.');
-    if(!Number.isFinite(pct)||pct<0||pct>100)return fail('Porcentaje inválido.');
-    if(db.sources.some((x,j)=>j!==i&&x.name===name))return fail('Ya existe una fuente con ese nombre.');
-    const o={name,savePct:pct,saveAccount:V(ov,'m_dest')};
-    if(i===null)db.sources.push(o);else Object.assign(db.sources[i],o);
-    save();
-  });
-}
-
-/* ============ TARJETAS ============ */
-function cardModal(i){
-  const c=i===null?{name:'',type:'Crédito'}:db.cards[i];if(!c)return;
-  modal(i===null?'Nueva tarjeta':'Editar tarjeta',
-    F('Nombre','<input id="m_name" value="'+esc(c.name)+'" placeholder="Ej: Visa Galicia">')
-    +F('Tipo','<select id="m_type">'+opts(['Crédito','Débito'],c.type)+'</select>')
-    +(i!==null?'<div class="muted">Los movimientos anteriores conservan el nombre con el que se registraron.</div><button class="danger full" data-act="delCard" data-id="'+i+'" style="margin-top:6px">Eliminar tarjeta</button>':''),
-  ov=>{
-    const name=V(ov,'m_name').trim();
-    if(!name)return fail('Ingresá un nombre.');
-    if(db.cards.some((x,j)=>j!==i&&x.name.toLowerCase()===name.toLowerCase())||acc(name))return fail('Ya existe una tarjeta o cuenta con ese nombre.');
-    const o={name,type:V(ov,'m_type')};
-    if(i===null)db.cards.push(o);else Object.assign(db.cards[i],o);
-    save();
-  });
-}
-
-/* ============ SERVICIOS ============ */
-function serviceModal(){
-  modal('Nuevo servicio',F('Nombre del servicio','<input id="m_name" placeholder="Ej: Agua">'),ov=>{
-    const name=V(ov,'m_name').trim();if(!name)return fail('Ingresá un nombre.');
-    if(db.services.some(s=>s.name===name))return fail('Ya existe ese servicio.');
-    db.services.push({name,payments:[]});save();
-  },'Agregar');
-}
-function payServiceModal(i){
-  const s=db.services[i];if(!s)return;
-  const last=s.payments[s.payments.length-1];
-  modal('Pago de '+s.name,
-    F('Importe pagado (ARS)','<input id="m_amt" type="number" min="0.01" step="0.01" inputmode="decimal">')
-    +F('Fecha de pago','<input id="m_date" type="date" value="'+today()+'">')
-    +F('Cuenta desde la que pagaste','<select id="m_acc">'+opts(accNames(),last&&last.account)+'</select>'),
-  ov=>{
-    const n=r2(num(V(ov,'m_amt'))),date=V(ov,'m_date'),a=V(ov,'m_acc');
-    if(!(n>0)||!date)return fail('Completá importe y fecha.');
-    if(!acc(a))return fail('Cuenta no encontrada.');
-    const m=post({type:'Gasto',amount:n,description:s.name,category:'Hogar y servicios',subcategory:s.name,kind:'Hogar',account:a,svc:s.name,date},[{a,d:-n}]);
-    s.payments.push({amount:n,date,account:a,moveId:m.id});save();
-  },'Registrar pago');
-}
-
-/* ============ COMPRAS EN CUOTAS ============ */
-function newInstallment(){
-  if(!db.cards.some(c=>c.type==='Crédito'))return alert('Primero agregá una tarjeta de crédito en la sección Mis tarjetas.');
-  openForm('expense',null,true);
-}
-function payInst(id,v){
-  const x=db.installments.find(i=>same(i.id,id));
-  if(!x||x.paid>=x.count)return 'Esta compra ya está cancelada.';
-  if(!acc(v.account))return 'Cuenta no encontrada.';
-  const amt=instAmount(x);
-  post({type:'Pago de cuota',amount:amt,description:x.name+' ('+(x.paid+1)+'/'+x.count+')',account:v.account,instId:x.id,prevNext:x.nextDate,date:v.date||today()},[{a:v.account,d:-amt}]);
-  x.paid++;x.nextDate=addMonth(x.nextDate);
-  return null;
-}
-function payInstModal(id){
-  const x=db.installments.find(i=>same(i.id,id));if(!x||x.paid>=x.count)return;
-  modal('Pagar cuota · '+x.name,
-    '<div class="muted">Cuota '+(x.paid+1)+' de '+x.count+': <b>'+money(instAmount(x))+'</b></div>'
-    +F('Cuenta desde donde pagás','<select id="m_acc">'+opts(accNames())+'</select>')
-    +F('Fecha de pago','<input id="m_date" type="date" value="'+today()+'">'),
-  ov=>{const err=payInst(id,{account:V(ov,'m_acc'),date:V(ov,'m_date')});if(err)return fail(err);save()},'Registrar pago');
-}
-
-/* ============ RESPALDO ============ */
-function download(name,blob){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
-const backupJSON=()=>JSON.stringify({app:'PlataOK',version:5,data:db},null,2);
-const backupName=()=>'plataok-respaldo-'+today()+'.json';
+/* ===== Copia de seguridad ===== */
+const backupName=()=>'plataok-copia-'+today()+'.json';
+const backupText=()=>JSON.stringify({app:'PlataOK',version:2,data:db},null,2);
 function canShareFiles(){
-  try{return typeof File!=='undefined'&&!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'a.json',{type:'application/json'})]})}
-  catch(e){return false}
+  try{return typeof File!=='undefined'&&!!navigator.canShare&&navigator.canShare({files:[new File(['{}'],'a.json',{type:'application/json'})]})}catch(e){return false}
 }
-/* mode: 'share' (hoja de compartir del celular → Drive, WhatsApp, mail), 'download', o 'auto' (comparte si se puede) */
-async function backup(mode){
-  if(mode!=='download'&&canShareFiles()){
+async function doBackup(share){
+  if(share){
     try{
-      await navigator.share({files:[new File([backupJSON()],backupName(),{type:'application/json'})],title:'Copia de PlataOK'});
-      db.meta.lastBackup=Date.now();persist();render();return;
+      await navigator.share({files:[new File([backupText()],backupName(),{type:'application/json'})],title:'Copia de PlataOK'});
+      db.meta.lastBackup=Date.now();commit();return;
     }catch(e){if(e&&e.name==='AbortError')return}
   }
-  db.meta.lastBackup=Date.now();persist();
-  download(backupName(),new Blob([backupJSON()],{type:'application/json'}));
-  render();
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([backupText()],{type:'application/json'}));a.download=backupName();
+  document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  db.meta.lastBackup=Date.now();commit();
 }
-function setCreditMode(v){db.meta.creditMode=v==='purchase'?'purchase':'installment';save()}
-function restore(e){
+$('restoreFile').addEventListener('change',e=>{
   const f=e.target.files[0];if(!f)return;
   const r=new FileReader();
   r.onload=()=>{
     try{
       const x=JSON.parse(r.result),d=x.data||x;
-      if(!d||!Array.isArray(d.accounts)||!Array.isArray(d.moves))throw 0;
-      if(confirm('Esto reemplaza los datos actuales (se guarda una copia automática de lo que hay ahora). ¿Continuar?')){
+      if(!d||!Array.isArray(d.jobs)||!Array.isArray(d.expenses))throw 0;
+      if(confirm('Esto reemplaza los datos que tenés ahora (se guarda una copia automática de lo actual). ¿Continuar?')){
         try{localStorage.setItem(KEY+'_previo',JSON.stringify(db))}catch(_){}
-        db=d;normalize();save();alert('Copia restaurada.');
+        db=d;normalize();view='home';ym=today().slice(0,7);commit();
       }
-    }catch(_){alert('Archivo no válido.')}
+    }catch(_){alert('El archivo no es una copia válida de PlataOK.')}
     e.target.value='';
   };
   r.readAsText(f);
-}
-function exportCSV(){
-  const q=s=>'"'+String(s??'').replace(/"/g,'""')+'"';
-  const rows=[['Fecha','Tipo','Descripción','Categoría','Subcategoría','Clase','Medio','Cuenta','Importe']];
-  [...sortedMoves()].reverse().forEach(m=>rows.push([m.date,m.type,m.description,m.category,m.subcategory,m.kind,m.method,m.account,String(m.amount).replace('.',',')]));
-  download('plataok-movimientos-'+today()+'.csv',new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
-}
-
-/* ============ ASISTENTE INICIAL ============ */
-const commonAccounts=['Efectivo','Mercado Pago','Banco Nación','Naranja X','Ualá','Brubank','Prex','Personal Pay'];
-let wiz=null;
-function startSetup(){
-  wiz={step:0,accounts:db.accounts.length?[]:[{name:'Efectivo',balance:0,savings:false}],sources:[{name:'',pct:0}]};
-  drawSetup();$('setupOverlay').classList.remove('hide');
-}
-function collectSetup(){
-  const ov=$('setupOverlay');
-  ov.querySelectorAll('.wbal').forEach(i=>{const a=wiz.accounts[Number(i.dataset.i)];if(a){const n=num(i.value);a.balance=Number.isFinite(n)?n:0}});
-  ov.querySelectorAll('.wsav').forEach(i=>{const a=wiz.accounts[Number(i.dataset.i)];if(a)a.savings=i.checked});
-  const names=[...ov.querySelectorAll('.wsn')],pcts=[...ov.querySelectorAll('.wsp')];
-  if(names.length)wiz.sources=names.map((el,k)=>{const p=num(pcts[k].value);return{name:el.value.trim(),pct:Number.isFinite(p)?Math.max(0,Math.min(100,p)):0}});
-}
-function drawSetup(){
-  const st=wiz.step,last=3;
-  let h='';
-  if(st===0){
-    const extra=wiz.accounts.filter(a=>!commonAccounts.includes(a.name)).map(a=>a.name);
-    h='<h2>¿Dónde tenés tu plata?</h2><p class="muted">Tocá las que usás. Después podés agregar o cambiar cuentas.</p>'
-     +'<div class="chips" style="margin:14px 0">'+commonAccounts.concat(extra).map(n=>'<button class="chip '+(wiz.accounts.some(a=>a.name===n)?'on':'')+'" data-w="tog" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')+'</div>'
-     +'<div class="field"><label>Otra cuenta</label><div class="row"><input class="inp" id="wCustom" placeholder="Ej: Cuenta Santander"><button data-w="addAcc" style="flex:none">Agregar</button></div></div>';
-  }else if(st===1){
-    h='<h2>¿Con cuánto arrancás?</h2><p class="muted">Poné el saldo de hoy de cada cuenta (podés dejarlo vacío) y marcá cuál usás para ahorrar.</p>'
-     +wiz.accounts.map((a,i)=>'<div class="item"><b>'+esc(a.name)+'</b><div class="grid" style="margin-top:6px;align-items:center"><input class="inp wbal" data-i="'+i+'" type="number" step="0.01" inputmode="decimal" placeholder="Saldo $" value="'+(a.balance||'')+'"><label style="display:flex;align-items:center;gap:6px;font-size:13px"><input class="wsav" data-i="'+i+'" type="checkbox" '+(a.savings?'checked':'')+'> Es de ahorro</label></div></div>').join('');
-  }else if(st===2){
-    h='<h2>¿De dónde te entra plata?</h2><p class="muted">Por ejemplo tu trabajo. Si querés, separá un porcentaje para ahorro cada vez que cobrás. Podés saltear este paso.</p>'
-     +wiz.sources.map((s,i)=>'<div class="item"><div class="grid"><input class="inp wsn" placeholder="Ej: Sueldo hospital" value="'+esc(s.name)+'"><input class="inp wsp" type="number" min="0" max="100" inputmode="decimal" placeholder="% a ahorrar" value="'+(s.pct||'')+'"></div>'+(wiz.sources.length>1?'<button class="danger" data-w="delSrc" data-i="'+i+'" style="margin-top:6px">Quitar</button>':'')+'</div>').join('')
-     +'<button class="secondary full" data-w="addSrc" style="margin-top:8px">＋ Otra fuente</button>';
-  }else{
-    const srcs=wiz.sources.filter(x=>x.name);
-    h='<h2>Listo</h2><p class="muted">Esto es lo que vas a tener:</p><div class="card"><b>Cuentas</b><div class="muted">'+(wiz.accounts.map(a=>esc(a.name)+(a.savings?' (ahorro)':'')).join(' · ')||'ninguna')+'</div>'
-     +'<div style="height:8px"></div><b>Ingresos</b><div class="muted">'+(srcs.map(x=>esc(x.name)+(x.pct?' ('+x.pct+' % a ahorro)':'')).join(' · ')||'ninguno por ahora')+'</div></div>'
-     +'<p class="muted">Después usás <b>＋ Ingreso</b> y <b>＋ Gasto</b>. Tarjetas, servicios, presupuestos y respaldo están en <b>Más</b>.</p>';
-  }
-  const dots='<div class="stepDots">'+[0,1,2,3].map(i=>'<span class="dot '+(i===st?'on':'')+'"></span>').join('')+'</div>';
-  const nav='<div class="nav">'+(st===0?'<button class="secondary" data-w="skip">Saltar</button>':'<button class="secondary" data-w="back">Atrás</button>')+(st===last?'<button data-w="finish">Empezar</button>':'<button data-w="next">Siguiente</button>')+'</div>';
-  $('setupBody').innerHTML=h+dots+nav;
-}
-function finishSetup(skip){
-  if(!skip&&wiz){
-    collectSetup();
-    wiz.accounts.forEach(a=>{
-      if(acc(a.name))return;
-      db.accounts.push({name:a.name,balance:0,savings:!!a.savings});
-      if(a.balance)post({type:'Ajuste',amount:Math.abs(a.balance),description:'Saldo inicial',account:a.name,date:today()},[{a:a.name,d:a.balance}]);
-    });
-    const srcs=[],seen={};
-    wiz.sources.forEach(x=>{if(x.name&&!seen[x.name.toLowerCase()]){seen[x.name.toLowerCase()]=1;srcs.push(x)}});
-    if(srcs.some(x=>x.pct>0)&&!savingAccounts().length&&db.accounts.length){
-      const pick=db.accounts.find(a=>a.name!=='Efectivo')||db.accounts[0];pick.savings=true;
-    }
-    const dest=(savingAccounts()[0]||{}).name;
-    srcs.forEach(x=>{if(!db.sources.some(s=>s.name===x.name))db.sources.push({name:x.name,savePct:x.pct,saveAccount:x.pct>0?dest:undefined})});
-  }
-  db.meta.setupDone=true;wiz=null;
-  $('setupOverlay').classList.add('hide');
-  tab('home');save();
-}
-function resetAll(){
-  if(!confirm('Esto borra todas tus cuentas, movimientos y ajustes de este dispositivo. Se guarda una copia automática por si te arrepentís. ¿Seguir?'))return;
-  try{localStorage.setItem(KEY+'_previo',JSON.stringify(db))}catch(_){}
-  db=emptyDB();normalize();persist();render();startSetup();
-}
-$('setupOverlay').addEventListener('click',e=>{
-  const b=e.target.closest('[data-w]');if(!b||!wiz)return;
-  const w=b.dataset.w;
-  if(w==='tog'){
-    const n=b.dataset.n,i=wiz.accounts.findIndex(a=>a.name===n);
-    if(i>=0)wiz.accounts.splice(i,1);else wiz.accounts.push({name:n,balance:0,savings:false});
-    drawSetup();
-  }else if(w==='addAcc'){
-    const el=$('wCustom'),n=el.value.trim();
-    if(!n)return;
-    if(wiz.accounts.some(a=>a.name.toLowerCase()===n.toLowerCase())||cardByName(n))return alert('Ya tenés una cuenta con ese nombre.');
-    wiz.accounts.push({name:n,balance:0,savings:false});drawSetup();
-  }else if(w==='addSrc'){collectSetup();wiz.sources.push({name:'',pct:0});drawSetup()}
-  else if(w==='delSrc'){collectSetup();wiz.sources.splice(Number(b.dataset.i),1);if(!wiz.sources.length)wiz.sources.push({name:'',pct:0});drawSetup()}
-  else if(w==='next'){
-    collectSetup();
-    if(wiz.step===0&&!wiz.accounts.length)return alert('Elegí al menos una cuenta, o tocá Saltar y las agregás después.');
-    wiz.step++;drawSetup();
-  }else if(w==='back'){collectSetup();wiz.step=Math.max(0,wiz.step-1);drawSetup()}
-  else if(w==='skip')finishSetup(true);
-  else if(w==='finish')finishSetup(false);
 });
-
-/* ============ NAVEGACIÓN Y EVENTOS ============ */
-function tab(id){
-  document.querySelectorAll('.panel').forEach(x=>x.classList.toggle('active',x.id===id));
-  document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.tab===id));
-  window.scrollTo(0,0);
+function resetSheet(){
+  sheet({title:'Empezar de cero',ok:'Borrar todo',
+    html:'<p class="muted">Se borran tus trabajos, gastos, cobros y ahorros de este celular. Antes se guarda una copia automática por si te arrepentís.</p>',
+    save:()=>{
+      try{localStorage.setItem(KEY+'_previo',JSON.stringify(db))}catch(_){}
+      db=null;try{localStorage.removeItem(KEY)}catch(_){}
+      view='home';$('home').innerHTML='';setTimeout(setupSheet,0);return null;
+    }});
 }
-document.querySelectorAll('.tab').forEach(x=>x.onclick=()=>tab(x.dataset.tab));
+
+/* ===== Eventos ===== */
 document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-act]');if(!b)return;
-  const id=b.dataset.id,i=Number(id),act=b.dataset.act;
-  const closeModal=()=>{const m=b.closest('.mOv');if(m)m.remove()};
-  if(act==='edit')editMove(id);
-  else if(act==='del')deleteMove(id);
-  else if(act==='backup')backup();
-  else if(act==='adjust')adjustModal(id);
-  else if(act==='toggleSav'){const a=acc(id);if(a){a.savings=!a.savings;save()}}
-  else if(act==='editSource')sourceModal(i);
-  else if(act==='delSource'){if(confirm('¿Eliminar esta fuente? Los ingresos ya registrados no cambian.')){db.sources.splice(i,1);closeModal();save()}}
-  else if(act==='editCard')cardModal(i);
-  else if(act==='delCard'){if(confirm('¿Eliminar esta tarjeta? Los movimientos anteriores conservan el nombre registrado.')){db.cards.splice(i,1);closeModal();save()}}
-  else if(act==='paySvc')payServiceModal(i);
-  else if(act==='delSvc'){if(confirm('¿Quitar este servicio de la lista? Los pagos ya hechos siguen en Movimientos.')){db.services.splice(i,1);save()}}
-  else if(act==='payInst')payInstModal(id);
-  else if(act==='setup')startSetup();
-  else if(act==='commonSvc'){['Luz','Gas','Internet','Agua'].forEach(n=>{if(!db.services.some(x=>x.name===n))db.services.push({name:n,payments:[]})});save()}
+  const nb=e.target.closest('.nb');
+  if(nb&&db){view=nb.dataset.v;render();return}
+  if(e.target.closest('#addBtn')){if(db)expenseSheet();return}
+  const b=e.target.closest('[data-a]');if(!b||!db)return;
+  const a=b.dataset.a,id=b.dataset.id;
+  if(a==='prev'){const [y,m]=ym.split('-').map(Number);const d=new Date(y,m-2,1);ym=d.getFullYear()+'-'+pad(d.getMonth()+1);showAll=false;render()}
+  else if(a==='next'){const [y,m]=ym.split('-').map(Number);const d=new Date(y,m,1);ym=d.getFullYear()+'-'+pad(d.getMonth()+1);showAll=false;render()}
+  else if(a==='more'){showAll=!showAll;render()}
+  else if(a==='income')incomeSheet();
+  else if(a==='editExp')expenseSheet(db.expenses.find(x=>x.id===id));
+  else if(a==='editInc')incomeSheet(db.incomes.find(x=>x.id===id));
+  else if(a==='save')savingSheet(db.jobs.find(j=>j.id===id),Number(b.dataset.s));
+  else if(a==='editSav'){const s=db.savings.find(x=>x.id===id);if(s)savingSheet(db.jobs.find(j=>j.id===s.jobId),1,s)}
+  else if(a==='editJob')jobSheet(db.jobs.find(j=>j.id===id));
+  else if(a==='newJob')jobSheet();
+  else if(a==='editCat')catSheet(b.dataset.c);
+  else if(a==='newCat')catSheet();
+  else if(a==='backup')doBackup(false);
+  else if(a==='share')doBackup(true);
+  else if(a==='restore')$('restoreFile').click();
+  else if(a==='reset')resetSheet();
 });
 
-/* ============ PANTALLAS ============ */
-function render(){
-  const mm=db.moves.filter(m=>(m.date||'').slice(0,7)===month());
-  const sum=t=>r2(mm.filter(m=>m.type===t).reduce((s,m)=>s+Number(m.amount||0),0));
-  const entries=expenseEntries(month());
-  const ing=sum('Ingreso'),gas=r2(entries.reduce((s,x)=>s+x.amount,0));
-  $('balance').innerHTML=db.accounts.length?db.accounts.map(a=>'<div><small>'+esc(a.name)+'</small><b>'+money(a.balance)+'</b></div>').join(''):'<small>Todavía sin cuentas</small>';
-  /* Ingresos del mes por fuente: nunca se suman entre trabajos */
-  const bySrc={};
-  mm.filter(m=>m.type==='Ingreso').forEach(m=>{const k=(m.source||'Otro ingreso')+(m.sac?' (aguinaldo)':'');bySrc[k]=r2((bySrc[k]||0)+Number(m.amount||0))});
-  const srcKeys=Object.keys(bySrc);
-  $('income').innerHTML=srcKeys.length?srcKeys.map(k=>'<div><span>'+esc(k)+'</span><b>'+money(bySrc[k])+'</b></div>').join(''):'<b>$ 0,00</b>';
-  $('expenses').textContent=money(gas);
-
-  const days=db.meta.lastBackup?Math.floor((Date.now()-db.meta.lastBackup)/864e5):null;
-  const used=db.moves.some(m=>m.type==='Ingreso'||m.type==='Gasto');
-  $('banner').innerHTML=!used?'':sacBanner()+(db.moves.length&&(days===null||days>=14)
-    ?'<div class="banner"><b>Hacé una copia de respaldo</b><div class="muted" style="color:#6B5426">'+(days===null?'Todavía no exportaste ninguna copia.':'Hace '+days+' días que no exportás una copia.')+' Tus datos solo están en este dispositivo.</div><button data-act="backup">Exportar copia ahora</button></div>':'');
-  $('backupInfo').textContent=(db.meta.lastBackup?'Última copia: '+new Date(db.meta.lastBackup).toLocaleDateString('es-AR'):'Todavía no exportaste ninguna copia.')+(persisted===true?' · Almacenamiento protegido contra limpiezas automáticas.':persisted===false?' · El navegador podría borrar los datos si se queda sin espacio.':'');
-  $('shareBtn').classList.toggle('hide',!canShareFiles());
-  $('creditMode').value=db.meta.creditMode;
-  $('creditModeNote').textContent=db.meta.creditMode==='installment'?'Las compras a crédito cuentan por cuota, en el mes de vencimiento.':'Las compras a crédito cuentan completas el mes de la compra.';
-
-  $('accountSummary').innerHTML=!db.accounts.length?'<div class="empty">Todavía no tenés cuentas.<br><button style="margin-top:8px" data-act="setup">Configurar mis cuentas</button></div>':db.accounts.map(a=>'<div class="item row"><span>'+esc(a.name)+(a.savings?' <span class="tag">ahorro</span>':'')+'</span><b class="'+(a.balance<0?'red':'')+'">'+money(a.balance)+'</b></div>').join('');
-  const ahorroMes=r2(db.savings.filter(s=>(s.date||'').slice(0,7)===month()&&s.type==='aporte').reduce((s,x)=>s+x.amount,0));
-  $('monthSummary').innerHTML=(srcKeys.length?srcKeys.map(k=>'<div class="row"><span>'+esc(k)+'</span><b class="green">'+money(bySrc[k])+'</b></div>').join(''):'<div class="row"><span>Ingresos registrados</span><b class="green">'+money(0)+'</b></div>')+'<div class="row"><span>Gastos registrados</span><b class="red">'+money(gas)+'</b></div><div class="row"><span>Ahorro separado</span><b>'+money(ahorroMes)+'</b></div>';
-
-  const spent={};
-  entries.forEach(x=>{spent[x.category]=r2((spent[x.category]||0)+x.amount)});
-  Object.keys(db.budgets).forEach(c=>{if(!(c in spent))spent[c]=0});
-  const catRows=Object.keys(spent).sort((a,b)=>spent[b]-spent[a]);
-  $('categorySummary').innerHTML=catRows.length?catRows.map(c=>{
-    const bud=Number(db.budgets[c])||0,pct=bud?spent[c]/bud*100:(gas?spent[c]/gas*100:0);
-    const cls=bud?(pct>100?'over':pct>=80?'warn':''):'';
-    return '<div class="item"><div class="row"><span>'+esc(c)+'</span><b>'+money(spent[c])+(bud?' <span class="muted">de '+money(bud)+'</span>':'')+'</b></div><div class="bar"><i class="'+cls+'" style="width:'+Math.min(100,pct).toFixed(0)+'%"></i></div></div>';
-  }).join(''):'<div class="empty">Todavía no hay gastos este mes.</div>';
-
-  const pend=db.installments.filter(x=>x.paid<x.count).sort((a,b)=>(a.nextDate||'').localeCompare(b.nextDate||''));
-  const in7=new Date();in7.setDate(in7.getDate()+7);const lim=in7.getFullYear()+'-'+pad(in7.getMonth()+1)+'-'+pad(in7.getDate());
-  $('installSummary').innerHTML=pend.length?pend.slice(0,5).map(x=>{
-    const cls=x.nextDate&&x.nextDate<today()?'red':x.nextDate&&x.nextDate<=lim?'amber':'';
-    return '<div class="item row"><div><b>'+esc(x.name)+'</b><div class="muted">'+esc(x.provider||'Tarjeta')+' · cuota '+(x.paid+1)+'/'+x.count+'</div></div><div style="text-align:right"><b>'+money(instAmount(x))+'</b><div class="muted '+cls+'">'+(x.nextDate?(x.nextDate<today()?'Vencida ':'Vence ')+esc(x.nextDate):'')+'</div></div></div>';
-  }).join(''):'<div class="empty">No tenés cuotas pendientes.</div>';
-
-  $('firstSteps').innerHTML=db.moves.some(m=>m.type==='Ingreso'||m.type==='Gasto')?'':'<div class="card"><b>Primeros pasos</b><div class="muted" style="margin:6px 0">Registrá lo que cobrás con <b>＋ Ingreso</b> y lo que gastás con <b>＋ Gasto</b>. Tarjetas, servicios, presupuestos y respaldo están en <b>Más</b>.</div></div>';
-  $('secCat').classList.toggle('hide',!catRows.length);
-  $('secInst').classList.toggle('hide',!pend.length);
-  $('secSvc').classList.toggle('hide',!db.services.length);
-  $('cntAcc').textContent=db.accounts.length?db.accounts.length:'';
-  $('cntSrc').textContent=db.sources.length?db.sources.length:'';
-  $('cntCards').textContent=db.cards.length?db.cards.length:'';
-  $('cntSvc').textContent=db.services.length?db.services.length:'';
-  $('serviceSummary').innerHTML=db.services.length?db.services.map(s=>{const p=s.payments.find(x=>(x.date||'').slice(0,7)===month());return '<div class="item row"><span>'+esc(s.name)+'</span><span class="tag">'+(p?'Pagado':'Pendiente')+'</span></div>'}).join(''):'<div class="empty">No hay servicios cargados.</div>';
-  $('recent').innerHTML=db.moves.length?sortedMoves().slice(0,5).map(moveHTML).join(''):'<div class="empty">Todavía no hay movimientos.</div>';
-
-  const mf=$('monthFilter'),tf=$('typeFilter'),q=($('search').value||'').trim().toLowerCase();
-  if(!mf.value)mf.value=month();
-  const filtered=sortedMoves().filter(m=>(!mf.value||(m.date||'').slice(0,7)===mf.value)&&(!tf.value||m.type===tf.value)
-    &&(!q||[m.description,m.category,m.subcategory,m.account,m.method].some(x=>String(x||'').toLowerCase().includes(q))));
-  $('movementList').innerHTML=filtered.length?filtered.slice(0,300).map(moveHTML).join('')+(filtered.length>300?'<div class="muted" style="text-align:center">Mostrando 300 de '+filtered.length+'. Afiná el filtro.</div>':''):'<div class="empty">No hay movimientos para ese filtro.</div>';
-
-  const sa=savingAccounts();
-  $('savingsSummary').innerHTML=sa.length?sa.map(a=>'<div class="item row"><span>'+esc(a.name)+'</span><b>'+money(a.balance)+'</b></div>').join(''):'<div class="empty">Marcá al menos una cuenta como "de ahorro" en Más › Cuentas.</div>';
-  const sacs=db.moves.filter(m=>m.sac).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
-  $('sacHistory').innerHTML=sacs.length?sacs.map(m=>'<div class="item"><div class="row"><div><b>'+esc(sacLabel(m.sem))+(m.source&&m.source!=='Aguinaldo'?' · '+esc(m.source):'')+'</b><div class="muted">'+esc(m.date)+' · neto '+money(m.amount)+' · ahorrado '+money(m.saved||0)+'</div></div><button class="danger" style="flex:none" data-act="del" data-id="'+esc(m.id)+'">Eliminar</button></div></div>').join('')
-:'<div class="empty">Todavía no registraste ningún aguinaldo.</div>';
-  const sel=$('savingAccount'),prev=sel.value;sel.innerHTML=opts(sa.map(a=>a.name),prev);
-  if(!$('savingDate').value)$('savingDate').value=today();
-  $('savingHistory').innerHTML=db.savings.length?[...db.savings].reverse().slice(0,100).map(s=>'<div class="item row"><span>'+esc(s.date)+' · '+esc(s.type)+' · '+esc(s.account)+'</span><b>'+money(s.amount)+'</b></div>').join(''):'<div class="empty">Todavía no hay aportes ni retiros.</div>';
-
-  $('accountsList').innerHTML=db.accounts.map(a=>'<div class="item"><div class="row"><div><b>'+esc(a.name)+'</b><div class="muted">'+money(a.balance)+'</div></div>'+(a.savings?'<span class="tag">ahorro</span>':'')+'</div><div class="actions" style="margin-top:7px"><button class="secondary" data-act="adjust" data-id="'+esc(a.name)+'">Ajustar saldo</button><button class="secondary" data-act="toggleSav" data-id="'+esc(a.name)+'">'+(a.savings?'Quitar de ahorros':'Es de ahorro')+'</button></div></div>').join('');
-  $('sources').innerHTML=db.sources.length?db.sources.map((s,i)=>'<div class="item row"><div><b>'+esc(s.name)+'</b><div class="muted">Ahorro automático: '+esc(s.savePct)+'% · '+esc(s.saveAccount||(sa[0]||{}).name||'—')+'</div></div><button class="secondary" data-act="editSource" data-id="'+i+'">Editar</button></div>').join(''):'<div class="empty">No hay fuentes de ingreso.</div>';
-  $('cards').innerHTML=db.cards.length?db.cards.map((c,i)=>'<div class="item row"><div><b>'+esc(c.name)+'</b><div class="muted">'+esc(c.type)+'</div></div><button class="secondary" data-act="editCard" data-id="'+i+'">Editar</button></div>').join(''):'<div class="empty">Todavía no agregaste tarjetas. Podés cargar tarjetas de crédito y débito.</div>';
-  $('services').innerHTML=db.services.length?db.services.map((s,i)=>'<div class="item"><div class="row"><b>'+esc(s.name)+'</b><div class="actions" style="flex:none"><button class="secondary" data-act="paySvc" data-id="'+i+'">Registrar pago</button><button class="danger" data-act="delSvc" data-id="'+i+'">Quitar</button></div></div><div class="muted">'+(s.payments.filter(p=>(p.date||'').slice(0,7)===month()).map(p=>money(p.amount)+' · '+esc(p.date)).join(', ')||'Pendiente este mes')+'</div></div>').join(''):'<div class="empty">No hay servicios cargados.</div>';
-  $('installments').innerHTML=db.installments.length?db.installments.map(x=>'<div class="item"><div class="row"><b>'+esc(x.name)+'</b><b>'+money(instRemaining(x))+'</b></div><div class="muted">'+esc(x.provider||'Tarjeta')+' · '+x.paid+'/'+x.count+' cuotas pagadas · cuota '+money(x.amount)+'</div>'+(x.paid<x.count?'<button class="secondary" style="margin-top:7px" data-act="payInst" data-id="'+esc(x.id)+'">Registrar cuota pagada</button>':'<div class="muted green" style="margin-top:6px">Cancelada</div>')+'</div>').join(''):'<div class="empty">No hay compras en cuotas registradas.</div>';
-  const o=opts(accNames());
-  const tfv=$('transferFrom').value,ttv=$('transferTo').value;
-  $('transferFrom').innerHTML=opts(accNames(),tfv);$('transferTo').innerHTML=opts(accNames(),ttv);
-}
-
-let persisted=null;
+/* ===== Arranque ===== */
+if(db)render();else setupSheet();
 try{
-  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(ok=>{persisted=ok;render()}).catch(()=>{});
+  if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+  if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 }catch(e){}
-render();
-if(!db.accounts.length&&!db.meta.setupDone)startSetup();
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>
 </html>
