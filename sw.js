@@ -1,5 +1,5 @@
 /* Subí este número cada vez que cambies archivos de la app: fuerza a descartar el caché viejo. */
-const CACHE = 'plataok-v5';
+const CACHE = 'plataok-v8';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', e => {

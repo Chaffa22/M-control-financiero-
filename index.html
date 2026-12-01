@@ -27,9 +27,16 @@ header small{color:#477663}
 .logo{display:flex;align-items:center;gap:10px}
 .logoMark{width:43px;height:43px;border-radius:13px;background:#174D3C;color:#DDF5E8;display:flex;align-items:center;justify-content:center}
 .logoMark svg,.welcomeLogo svg{width:100%;height:100%;display:block}
-.balance{font-size:30px;font-weight:800;margin:8px 0}
-.summary{display:grid;grid-template-columns:1fr 1fr;gap:9px}
-.summary div{background:#FFFFFFA8;padding:11px;border-radius:12px}
+.acctRow{display:flex;gap:8px;overflow-x:auto;margin:8px 0 2px;padding-bottom:4px;scrollbar-width:thin}
+.acctRow>div{background:#FFFFFFA8;padding:9px 12px;border-radius:12px;flex:none;min-width:104px}
+.acctRow small{display:block;white-space:nowrap}
+.acctRow b{display:block;font-size:16px;margin-top:2px;white-space:nowrap}
+.srcList{margin-top:3px;display:grid;gap:3px}
+.summary .srcList{gap:6px}
+.summary .srcList>div{background:none;padding:0;border-radius:0;font-size:12px;color:var(--muted)}
+.summary .srcList b{display:block;font-size:15px;margin:0;white-space:nowrap;color:var(--ink)}
+.summary{display:grid;grid-template-columns:1.5fr 1fr;gap:9px}
+.summary>div{background:#FFFFFFA8;padding:11px;border-radius:12px;min-width:0}
 .summary b{display:block;font-size:18px;margin-top:3px}
 .wrap{max-width:720px;margin:auto;padding:13px 13px 90px}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:13px 0}
@@ -76,6 +83,22 @@ header small{color:#477663}
 .stepDots{display:flex;justify-content:center;gap:6px;margin:12px}
 .dot{width:8px;height:8px;border-radius:50%;background:#D6E5DC}
 .dot.on{background:var(--green)}
+details.acc{background:var(--card);border:1px solid var(--line);border-radius:15px;margin:10px 0;overflow:hidden}
+details.acc>summary{list-style:none;cursor:pointer;padding:15px 14px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+details.acc>summary::-webkit-details-marker{display:none}
+details.acc>summary::after{content:'›';display:inline-block;transform:rotate(90deg);color:var(--muted);font-size:22px;line-height:1}
+details.acc[open]>summary::after{transform:rotate(-90deg)}
+details.acc>.inner{padding:2px 14px 14px;border-top:1px solid var(--line)}
+details.acc .title{margin:14px 2px 7px}
+.count{font-weight:600;font-size:12px;color:var(--muted);margin-left:8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--soft);color:var(--ink);padding:10px 14px;border-radius:20px}
+.chip.on{background:var(--ink);color:#fff}
+.inp{width:100%;padding:11px;border:1px solid #D4E3DA;border-radius:10px;background:white;font:inherit;color:var(--ink)}
+.setup{background:white;border-radius:23px;padding:22px;width:100%;max-width:430px;max-height:92vh;overflow:auto}
+.setup h2{margin:4px 0 6px}
+.setup .nav{display:flex;gap:8px;margin-top:16px}
+.setup .nav button{flex:1}
 </style>
 </head>
 <body>
@@ -94,11 +117,11 @@ header small{color:#477663}
 </div>
 </div>
 <div style="margin-top:15px">
-<small>SALDO DISPONIBLE EN CUENTAS</small>
-<div class="balance" id="balance">$ 0</div>
+<small>MIS CUENTAS</small>
+<div class="acctRow" id="balance"></div>
 </div>
 <div class="summary">
-<div><small>Ingresos del mes</small><b id="income">$ 0</b></div>
+<div><small>Ingresos del mes</small><div class="srcList" id="income"></div></div>
 <div><small>Gastos del mes</small><b id="expenses">$ 0</b></div>
 </div>
 </header>
@@ -112,22 +135,23 @@ header small{color:#477663}
 </nav>
 
 <section id="home" class="panel active">
-<div id="banner"></div>
 <div class="actions">
 <button onclick="openForm('expense')">＋ Gasto</button>
 <button class="secondary" onclick="openForm('income')">＋ Ingreso</button>
 </div>
+<div id="firstSteps"></div>
+<div id="banner"></div>
 <div class="title">Mis cuentas</div>
 <div class="card" id="accountSummary"></div>
 <div class="title">Resumen del mes</div>
 <div class="card" id="monthSummary"></div>
-<div class="title">Gastos por categoría</div>
+<div id="secCat"><div class="title">Gastos por categoría</div>
 <div class="card" id="categorySummary"></div>
-<div class="muted" id="creditModeNote" style="margin:-4px 2px 8px"></div>
-<div class="title">Próximas cuotas</div>
-<div class="card" id="installSummary"></div>
-<div class="title">Servicios del mes</div>
-<div class="card" id="serviceSummary"></div>
+<div class="muted" id="creditModeNote" style="margin:-4px 2px 8px"></div></div>
+<div id="secInst"><div class="title">Próximas cuotas</div>
+<div class="card" id="installSummary"></div></div>
+<div id="secSvc"><div class="title">Servicios del mes</div>
+<div class="card" id="serviceSummary"></div></div>
 <div class="title">Últimos movimientos</div>
 <div class="card" id="recent"></div>
 </section>
@@ -150,6 +174,13 @@ header small{color:#477663}
 <section id="savings" class="panel">
 <div class="title">Mis ahorros</div>
 <div class="card" id="savingsSummary"></div>
+<div class="title">Aguinaldo (S.A.C.)</div>
+<div class="card">
+<div class="muted">Se cobra dos veces al año (suele pagarse hasta el 30/6 y el 18/12). Registralo acá y una parte, o todo, va directo a tu cuenta de ahorro.</div>
+<div id="sacHistory" style="margin-top:8px"></div>
+</div>
+<button class="full" onclick="sacModal()">＋ Registrar aguinaldo</button>
+
 <div class="title">Registrar aporte o retiro</div>
 <div class="card">
 <div class="field"><label>Movimiento</label>
@@ -163,56 +194,61 @@ header small{color:#477663}
 </section>
 
 <section id="more" class="panel">
-<div class="title">Cuentas</div>
-<div class="card" id="accountsList"></div>
-<button class="full" onclick="accountModal()">＋ Agregar cuenta</button>
+<div class="muted" style="margin:8px 2px 2px">Acá está todo lo que configurás. Tocá una sección para abrirla.</div>
 
-<div class="title">Compras a crédito en los gastos</div>
-<div class="card">
-<div class="field"><label>¿En qué mes cuenta una compra en cuotas?</label>
+<details class="acc"><summary><span>Mis cuentas<span class="count" id="cntAcc"></span></span></summary><div class="inner">
+<div id="accountsList"></div>
+<button class="full" onclick="accountModal()">＋ Agregar cuenta</button>
+</div></details>
+
+<details class="acc"><summary><span>Ingresos por trabajo<span class="count" id="cntSrc"></span></span></summary><div class="inner">
+<div class="muted" style="margin-top:10px">Cada fuente puede separar un porcentaje para ahorro cada vez que cobrás.</div>
+<div id="sources"></div>
+<button class="full" onclick="sourceModal(null)">＋ Agregar fuente de ingreso</button>
+</div></details>
+
+<details class="acc"><summary><span>Tarjetas y cuotas<span class="count" id="cntCards"></span></span></summary><div class="inner">
+<div class="title">Mis tarjetas</div>
+<div id="cards"></div>
+<button class="full" onclick="cardModal(null)">＋ Agregar tarjeta</button>
+<div class="title">Compras en cuotas</div>
+<div id="installments"></div>
+<button class="full" onclick="newInstallment()">＋ Registrar compra en cuotas</button>
+<div class="field" style="margin-top:14px"><label>¿En qué mes cuenta una compra en cuotas?</label>
 <select id="creditMode" onchange="setCreditMode(this.value)">
 <option value="installment">Cada cuota en su mes de vencimiento (recomendado)</option>
 <option value="purchase">Todo el total el mes de la compra</option>
-</select></div>
-<div class="muted">Solo cambia cómo se calculan los gastos del mes y los presupuestos. Tus saldos no se tocan.</div>
-</div>
+</select>
+<div class="muted" style="margin-top:6px">Solo cambia cómo se calculan los gastos del mes y los presupuestos. Tus saldos no se tocan.</div></div>
+</div></details>
 
-<div class="title">Presupuesto mensual</div>
-<div class="card"><div class="muted">Definí un tope por categoría y mirá el avance en Inicio.</div></div>
-<button class="full" onclick="budgetModal()">Configurar presupuestos</button>
-
-<div class="title">Ingresos por trabajo</div>
-<div class="card" id="sources"></div>
-<button class="full" onclick="sourceModal(null)">＋ Agregar fuente de ingreso</button>
-
-<div class="title">Mis tarjetas</div>
-<div class="card" id="cards"></div>
-<button class="full" onclick="cardModal(null)">＋ Agregar tarjeta</button>
-
-<div class="title">Compras en cuotas</div>
-<div class="card" id="installments"></div>
-<button class="full" onclick="newInstallment()">＋ Registrar compra en cuotas</button>
-
-<div class="title">Servicios mensuales</div>
-<div class="card" id="services"></div>
+<details class="acc"><summary><span>Servicios mensuales<span class="count" id="cntSvc"></span></span></summary><div class="inner">
+<div id="services"></div>
 <button class="full" onclick="serviceModal()">＋ Agregar servicio</button>
+</div></details>
 
-<div class="title">Transferir entre cuentas</div>
-<div class="card">
+<details class="acc"><summary><span>Presupuesto por categoría</span></summary><div class="inner">
+<div class="muted" style="margin:10px 0">Poné un tope mensual por categoría y mirá el avance en Inicio.</div>
+<button class="full" onclick="budgetModal()">Configurar presupuestos</button>
+</div></details>
+
+<details class="acc"><summary><span>Transferir entre cuentas</span></summary><div class="inner">
 <div class="field"><label>Desde</label><select id="transferFrom"></select></div>
 <div class="field"><label>Hacia</label><select id="transferTo"></select></div>
 <div class="field"><label>Importe</label><input id="transferAmount" type="number" min="0.01" step="0.01" inputmode="decimal"></div>
 <button class="full" onclick="transfer()">Transferir</button>
-</div>
+<div class="muted" style="margin-top:8px">Las transferencias entre tus cuentas no cuentan como ingreso ni gasto.</div>
+</div></details>
 
-<div class="title">Respaldo</div>
-<div class="card">
+<details class="acc"><summary><span>Respaldo y datos</span></summary><div class="inner">
 <p class="muted">Los datos viven solo en este dispositivo. Si borrás los datos del navegador o cambiás de celular, se pierden: exportá una copia seguido.</p>
 <div class="actions"><button id="shareBtn" class="hide" onclick="backup('share')">Compartir copia (Drive, WhatsApp…)</button><button onclick="backup('download')">Descargar copia</button><button class="secondary" onclick="document.getElementById('restore').click()">Importar copia</button></div>
 <input id="restore" class="hide" type="file" accept="application/json" onchange="restore(event)">
 <div class="muted" id="backupInfo" style="margin-top:8px"></div>
-</div>
-<div class="note">La aplicación no se conecta a tus bancos ni procesa credenciales. Los saldos se actualizan manualmente. Las transferencias propias no se contabilizan como ingreso o gasto.</div>
+<div class="note">La aplicación no se conecta a tus bancos ni procesa credenciales. Los saldos se actualizan manualmente.</div>
+<button class="danger full" onclick="resetAll()">Empezar de cero (borra todo)</button>
+</div></details>
+
 <div class="signature"><strong>PlataOK</strong><br>Una app creada por Rafa Velazquez<br>Tu plata, bajo control.</div>
 </section>
 </main>
@@ -222,28 +258,7 @@ header small{color:#477663}
 <button onclick="openForm('expense')">＋ Registrar</button>
 </div>
 
-<div class="overlay hide" id="welcomeOverlay">
-<div class="welcome"><div class="welcomeLogo">
-  <svg viewBox="0 0 64 64" aria-label="RV">
-    <path d="M10 12h20c13 0 18 16 7 23l15 17H37L23 35v17H10V12zm13 11v12h8c7 0 7-12 0-12h-8z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/>
-    <path d="M34 12h12l-9 40H25l9-40z" fill="currentColor"/>
-  </svg>
-</div>
-<h2>Bienvenido a PlataOK</h2>
-<div style="color:var(--green);font-weight:700">Tu plata, bajo control</div>
-<div class="welcomeStep" id="welcomeContent"></div>
-<div class="stepDots" id="welcomeDots"></div>
-<label style="display:flex;align-items:center;gap:8px;margin:14px 0;font-size:13px;color:var(--muted)">
-<input type="checkbox" id="dontShowWelcome">
-No volver a mostrar esta bienvenida
-</label>
-<div class="actions">
-<button class="secondary" id="welcomeBack" onclick="welcomeMove(-1)">Anterior</button>
-<button id="welcomeNext" onclick="welcomeMove(1)">Siguiente</button>
-</div>
-<button class="secondary full" style="margin-top:9px" onclick="finishWelcome()">Saltar introducción</button>
-</div>
-</div>
+<div class="overlay hide" id="setupOverlay"><div class="setup"><div id="setupBody"></div></div></div>
 
 <script>
 /* ============ DATOS Y UTILIDADES ============ */
@@ -285,6 +300,7 @@ const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const same=(a,b)=>String(a)===String(b);
 const num=v=>{const n=Number(String(v).replace(',','.'));return Number.isFinite(n)?n:NaN};
 
+const emptyDB=()=>({accounts:[],sources:[],moves:[],savings:[],services:[],installments:[],cards:[],budgets:{},meta:{}});
 let db=null;
 try{
   const raw=localStorage.getItem(KEY);
@@ -293,13 +309,7 @@ try{
     catch(e){localStorage.setItem(KEY+'_corrupto',raw);alert('Los datos guardados estaban dañados. Se guardó una copia aparte y la app arranca vacía.')}
   }
 }catch(e){}
-if(!db||typeof db!=='object')db={
-  accounts:defaultAccounts.map(name=>({name,balance:0})),
-  sources:[{name:'Trabajo 1',savePct:100},{name:'Trabajo 2',savePct:100},{name:'Trabajo 3',savePct:0}],
-  moves:[],savings:[],
-  services:['Luz','Internet','Gas','Tasa de ABL'].map(name=>({name,payments:[]})),
-  installments:[]
-};
+if(!db||typeof db!=='object')db=emptyDB();
 
 /* MIGRACIÓN SEGURA: no borra ni reemplaza datos existentes */
 function normalize(){
@@ -349,7 +359,7 @@ function canDelete(m){
   if(m.credit){const x=db.installments.find(i=>same(i.id,m.instId));if(x&&x.paid>0)return false}
   return true;
 }
-function canEdit(m){return(m.type==='Ingreso'||m.type==='Gasto')&&!m.svc&&canDelete(m)}
+function canEdit(m){return(m.type==='Ingreso'||m.type==='Gasto')&&!m.svc&&!m.sac&&canDelete(m)}
 /* Revierte un movimiento: saldos, ahorros, pagos de servicio, cuotas */
 function undo(m){
   const fx=fxOf(m);if(!fx||!canDelete(m))return false;
@@ -413,7 +423,7 @@ function fail(msg){alert(msg);return false}
 function saveIncome(v,editing){
   const n=r2(v.amount);
   if(!(n>0)||!v.date)return 'Completá importe y fecha.';
-  const src=db.sources.find(s=>s.name===v.source);
+  const src=v.source===''?{name:'Ingreso',savePct:0}:db.sources.find(s=>s.name===v.source);
   if(!src)return 'Seleccioná una fuente de ingreso.';
   if(!acc(v.account))return 'No se encontró la cuenta.';
   const pct=Math.max(0,Math.min(100,Number(src.savePct)||0));
@@ -450,6 +460,7 @@ function saveExpense(v,editing){
   return null;
 }
 function openForm(type,editing,preferCredit){
+  if(!db.accounts.length){startSetup();return}
   const isInc=type==='income',e=editing||{};
   const cardOpts=db.cards.map(c=>({v:'card:'+c.name,t:c.name+' ('+c.type+')'}));
   const methodOpts=[{v:'Efectivo',t:'Efectivo'},{v:'Transferencia',t:'Transferencia'},{v:'Débito sin tarjeta',t:'Débito sin tarjeta'},...cardOpts];
@@ -457,7 +468,7 @@ function openForm(type,editing,preferCredit){
   if(preferCredit){const c=db.cards.find(c=>c.type==='Crédito');if(c)selMethod='card:'+c.name}
   let html;
   if(isInc){
-    html=F('Fuente de ingreso','<select id="m_src">'+opts(db.sources.map(s=>s.name),e.source)+'</select>')
+    html=F('Fuente de ingreso','<select id="m_src">'+opts([{v:'',t:'Otro ingreso (sin ahorro automático)'},...db.sources.map(s=>({v:s.name,t:s.name}))],e.source!==undefined?e.source:(db.sources[0]?db.sources[0].name:''))+'</select>')
       +F('Importe (ARS)','<input id="m_amt" type="number" min="0.01" step="0.01" inputmode="decimal" value="'+esc(e.amount??'')+'">')
       +F('Fecha','<input id="m_date" type="date" value="'+esc(e.date||today())+'">')
       +F('Cuenta donde recibiste el dinero','<select id="m_acc">'+opts(accNames(),e.account)+'</select>')
@@ -488,7 +499,8 @@ function openForm(type,editing,preferCredit){
   if(isInc){
     const upd=()=>{
       const s=db.sources.find(x=>x.name===V(ov,'m_src')),n=num(V(ov,'m_amt'));
-      if(!s||!(n>0)){ov.querySelector('#m_prev').textContent='Ingresá el importe para ver cuánto se separa para ahorro.';return}
+      if(!(n>0)){ov.querySelector('#m_prev').textContent='Ingresá el importe para ver cuánto se separa para ahorro.';return}
+      if(!s){ov.querySelector('#m_prev').textContent='Este ingreso no separa ahorro automático.';return}
       const pct=Math.max(0,Math.min(100,Number(s.savePct)||0)),sv=r2(n*pct/100);
       ov.querySelector('#m_prev').textContent=sv>0?'Se separan '+money(sv)+' ('+pct+'%) hacia '+(s.saveAccount||(savingAccounts()[0]||{}).name||'ahorro')+' y '+money(n-sv)+' quedan en la cuenta elegida.':'Esta fuente no separa ahorro automático.';
     };
@@ -544,6 +556,81 @@ function saveSaving(){
   const m=post({type:'Ahorro',amount:n,description:(type==='aporte'?'Aporte':type==='retiro'?'Retiro':'Rendimiento')+' de ahorro',account:a,date},[{a,d:type==='retiro'?-n:n}]);
   db.savings.push({type,account:a,amount:n,date,moveId:m.id});
   $('savingAmount').value='';save();
+}
+
+/* ============ AGUINALDO (S.A.C.) ============ */
+const sacKey=d=>String(d).slice(0,4)+(Number(String(d).slice(5,7))<=6?'-S1':'-S2');
+const sacLabel=k=>{const [y,s]=k.split('-');return (s==='S1'?'1.er semestre ':'2.º semestre ')+y};
+/* S.A.C. = 50 % de la mejor remuneración mensual del semestre (proporcional a los meses trabajados). Neto estimado: 17 % de aportes. */
+function sacEstimate(best,months){
+  const gross=r2(best/12*months);
+  return {gross,net:r2(gross*0.83)};
+}
+function saveSAC(v){
+  const n=r2(v.amount),pct=Number(v.pct);
+  if(!(n>0)||!v.date)return 'Completá el importe y la fecha.';
+  if(!Number.isFinite(pct)||pct<0||pct>100)return 'El porcentaje de ahorro debe estar entre 0 y 100.';
+  if(!acc(v.account))return 'Elegí la cuenta donde cobraste.';
+  const saved=r2(n*pct/100);
+  if(saved>0&&!acc(v.dest))return 'Elegí la cuenta de ahorro.';
+  const fx=[{a:v.account,d:n-saved}];
+  if(saved>0)fx.push({a:v.dest,d:saved});
+  const m=post({type:'Ingreso',amount:n,description:'Aguinaldo (S.A.C.) '+sacLabel(v.sem)+(v.source?' · '+v.source:''),account:v.account,source:v.source||'Aguinaldo',saved,pct,sac:true,sem:v.sem,date:v.date},fx);
+  if(saved>0)db.savings.push({type:'aporte',account:v.dest,amount:saved,date:v.date,source:'Aguinaldo',moveId:m.id});
+  db.meta.sacPct=pct;if(v.dest)db.meta.sacDest=v.dest;
+  return null;
+}
+function sacModal(){
+  if(!db.accounts.length)return alert('Primero agregá una cuenta.');
+  const t=today(),y=Number(t.slice(0,4));
+  const sems=[{v:y+'-S1',t:'1.er semestre '+y+' (ene–jun)'},{v:y+'-S2',t:'2.º semestre '+y+' (jul–dic)'},{v:(y-1)+'-S2',t:'2.º semestre '+(y-1)}];
+  const sa=savingAccounts(),destNames=(sa.length?sa:db.accounts).map(a=>a.name);
+  const pct0=db.meta.sacPct!==undefined?db.meta.sacPct:100;
+  const html=F('Semestre','<select id="m_sem">'+opts(sems,sacKey(t))+'</select>')
+    +(db.sources.length?F('Trabajo','<select id="m_src">'+opts(db.sources.map(s=>s.name))+'</select>'):'')
+    +'<div class="note info"><b>Calculadora (opcional)</b><br>Si todavía no cobraste, estimá el monto con tu mejor sueldo bruto del semestre.</div>'
+    +'<div class="grid">'+F('Mejor sueldo bruto mensual','<input id="m_best" type="number" min="0" step="0.01" inputmode="decimal">')
+    +F('Meses trabajados (1 a 6)','<input id="m_months" type="number" min="1" max="6" step="1" inputmode="numeric" value="6">')+'</div>'
+    +'<div class="muted" id="m_est">Ingresá tu mejor sueldo para ver el estimado.</div>'
+    +'<button class="secondary full hide" id="m_use" style="margin:8px 0">Usar el neto estimado</button>'
+    +F('Importe neto cobrado (ARS)','<input id="m_amt" type="number" min="0.01" step="0.01" inputmode="decimal">')
+    +F('Fecha de cobro','<input id="m_date" type="date" value="'+t+'">')
+    +F('Cuenta donde cobraste','<select id="m_acc">'+opts(accNames())+'</select>')
+    +'<div class="grid">'+F('% a ahorrar','<input id="m_pct" type="number" min="0" max="100" step="1" inputmode="decimal" value="'+esc(pct0)+'">')
+    +F('Cuenta de ahorro','<select id="m_dest">'+opts(destNames,db.meta.sacDest&&destNames.includes(db.meta.sacDest)?db.meta.sacDest:destNames[0])+'</select>')+'</div>'
+    +'<div class="note info" id="m_prev"></div>';
+  const ov=modal('Registrar aguinaldo',html,ov=>{
+    const v={sem:V(ov,'m_sem'),source:db.sources.length?V(ov,'m_src'):'',amount:num(V(ov,'m_amt')),date:V(ov,'m_date'),account:V(ov,'m_acc'),pct:num(V(ov,'m_pct')),dest:V(ov,'m_dest')};
+    const dup=db.moves.some(m=>m.sac&&m.sem===v.sem&&(m.source||'')===(v.source||'Aguinaldo')||m.sac&&m.sem===v.sem&&v.source&&m.description.endsWith(' · '+v.source));
+    if(dup&&!confirm('Ya registraste un aguinaldo de '+sacLabel(v.sem)+(v.source?' para '+v.source:'')+'. ¿Registrar otro igual?'))return false;
+    const err=saveSAC(v);if(err)return fail(err);
+    save();
+  },'Registrar aguinaldo');
+  const est=()=>{
+    const best=num(V(ov,'m_best')),months=Math.max(1,Math.min(6,parseInt(V(ov,'m_months'),10)||6));
+    const use=ov.querySelector('#m_use');
+    if(!(best>0)){ov.querySelector('#m_est').textContent='Ingresá tu mejor sueldo para ver el estimado.';use.classList.add('hide');return}
+    const e=sacEstimate(best,months);
+    ov.querySelector('#m_est').textContent='Bruto estimado: '+money(e.gross)+' · neto estimado (−17 % de aportes): '+money(e.net)+'. Es una referencia para quien está en relación de dependencia: confirmá el neto en tu recibo.';
+    use.classList.remove('hide');use.dataset.net=e.net;
+  };
+  const prev=()=>{
+    const n=num(V(ov,'m_amt')),pct=num(V(ov,'m_pct')),box=ov.querySelector('#m_prev');
+    if(!(n>0)||!Number.isFinite(pct)||pct<0||pct>100){box.textContent='Ingresá el importe y el porcentaje para ver el reparto.';return}
+    const sv=r2(n*pct/100);
+    box.textContent=sv>0?'Van '+money(sv)+' ('+pct+' %) a '+V(ov,'m_dest')+' y '+money(n-sv)+' quedan en '+V(ov,'m_acc')+'.':'Todo el aguinaldo queda en '+V(ov,'m_acc')+'.';
+  };
+  ['m_best','m_months'].forEach(id=>ov.querySelector('#'+id).oninput=est);
+  ['m_amt','m_pct','m_dest','m_acc'].forEach(id=>{const el=ov.querySelector('#'+id);el.oninput=prev;el.onchange=prev});
+  ov.querySelector('#m_use').onclick=e=>{ov.querySelector('#m_amt').value=e.currentTarget.dataset.net;prev()};
+  est();prev();
+}
+function sacBanner(){
+  const t=today(),mo=Number(t.slice(5,7));
+  if(mo!==6&&mo!==12)return '';
+  const key=sacKey(t);
+  if(db.moves.some(m=>m.sac&&m.sem===key))return '';
+  return '<div class="banner"><b>Se acerca el aguinaldo</b><div class="muted" style="color:#6B5426">Todavía no cargaste el de '+sacLabel(key)+'. Suele pagarse hasta el '+(mo===6?'30/6':'18/12')+'.</div><button onclick="tab(\'savings\');sacModal()">Registrar aguinaldo</button></div>';
 }
 
 /* ============ TRANSFERENCIAS ============ */
@@ -721,38 +808,92 @@ function exportCSV(){
   download('plataok-movimientos-'+today()+'.csv',new Blob(['\ufeff'+rows.map(r=>r.map(q).join(';')).join('\r\n')],{type:'text/csv;charset=utf-8'}));
 }
 
-/* ============ BIENVENIDA ============ */
-const welcomeSteps=[
-{title:'Tu dinero, organizado',text:'PlataOK te ayuda a registrar tus ingresos, gastos, ahorros y movimientos desde un solo lugar.'},
-{title:'Ingresos por trabajo',text:'Podés registrar distintas fuentes de ingreso y configurar qué porcentaje querés separar para ahorrar.'},
-{title:'Gastos y medios de pago',text:'Registrá tus gastos por categoría. Podés utilizar efectivo, transferencia o tus propias tarjetas de débito y crédito.'},
-{title:'Tus tarjetas y cuotas',text:'Agregá las tarjetas que utilizás. Las de crédito también te permiten llevar el control de compras financiadas y cuotas.'},
-{title:'Presupuestos y ahorros',text:'Poné un tope mensual por categoría, consultá cuánto tenés ahorrado y seguí tus ingresos y gastos mes a mes.'},
-{title:'Tus datos',text:'La información queda guardada en este dispositivo. Exportá copias de respaldo periódicamente para conservarla.'}
-];
-let welcomeIndex=0;
-function showWelcome(force){
-  if(!force&&localStorage.getItem('plataok_welcome_choice_v2')==='1')return;
-  welcomeIndex=0;drawWelcome();
-  $('dontShowWelcome').checked=localStorage.getItem('plataok_welcome_choice_v2')==='1';
-  $('welcomeOverlay').classList.remove('hide');
+/* ============ ASISTENTE INICIAL ============ */
+const commonAccounts=['Efectivo','Mercado Pago','Banco Nación','Naranja X','Ualá','Brubank','Prex','Personal Pay'];
+let wiz=null;
+function startSetup(){
+  wiz={step:0,accounts:db.accounts.length?[]:[{name:'Efectivo',balance:0,savings:false}],sources:[{name:'',pct:0}]};
+  drawSetup();$('setupOverlay').classList.remove('hide');
 }
-function drawWelcome(){
-  const s=welcomeSteps[welcomeIndex];
-  $('welcomeContent').innerHTML='<h3>'+s.title+'</h3><p>'+s.text+'</p>';
-  $('welcomeDots').innerHTML=welcomeSteps.map((x,i)=>'<span class="dot '+(i===welcomeIndex?'on':'')+'"></span>').join('');
-  $('welcomeBack').style.visibility=welcomeIndex===0?'hidden':'visible';
-  $('welcomeNext').textContent=welcomeIndex===welcomeSteps.length-1?'Comenzar':'Siguiente';
+function collectSetup(){
+  const ov=$('setupOverlay');
+  ov.querySelectorAll('.wbal').forEach(i=>{const a=wiz.accounts[Number(i.dataset.i)];if(a){const n=num(i.value);a.balance=Number.isFinite(n)?n:0}});
+  ov.querySelectorAll('.wsav').forEach(i=>{const a=wiz.accounts[Number(i.dataset.i)];if(a)a.savings=i.checked});
+  const names=[...ov.querySelectorAll('.wsn')],pcts=[...ov.querySelectorAll('.wsp')];
+  if(names.length)wiz.sources=names.map((el,k)=>{const p=num(pcts[k].value);return{name:el.value.trim(),pct:Number.isFinite(p)?Math.max(0,Math.min(100,p)):0}});
 }
-function welcomeMove(n){
-  if(welcomeIndex===welcomeSteps.length-1&&n===1)return finishWelcome();
-  welcomeIndex=Math.max(0,Math.min(welcomeSteps.length-1,welcomeIndex+n));drawWelcome();
+function drawSetup(){
+  const st=wiz.step,last=3;
+  let h='';
+  if(st===0){
+    const extra=wiz.accounts.filter(a=>!commonAccounts.includes(a.name)).map(a=>a.name);
+    h='<h2>¿Dónde tenés tu plata?</h2><p class="muted">Tocá las que usás. Después podés agregar o cambiar cuentas.</p>'
+     +'<div class="chips" style="margin:14px 0">'+commonAccounts.concat(extra).map(n=>'<button class="chip '+(wiz.accounts.some(a=>a.name===n)?'on':'')+'" data-w="tog" data-n="'+esc(n)+'">'+esc(n)+'</button>').join('')+'</div>'
+     +'<div class="field"><label>Otra cuenta</label><div class="row"><input class="inp" id="wCustom" placeholder="Ej: Cuenta Santander"><button data-w="addAcc" style="flex:none">Agregar</button></div></div>';
+  }else if(st===1){
+    h='<h2>¿Con cuánto arrancás?</h2><p class="muted">Poné el saldo de hoy de cada cuenta (podés dejarlo vacío) y marcá cuál usás para ahorrar.</p>'
+     +wiz.accounts.map((a,i)=>'<div class="item"><b>'+esc(a.name)+'</b><div class="grid" style="margin-top:6px;align-items:center"><input class="inp wbal" data-i="'+i+'" type="number" step="0.01" inputmode="decimal" placeholder="Saldo $" value="'+(a.balance||'')+'"><label style="display:flex;align-items:center;gap:6px;font-size:13px"><input class="wsav" data-i="'+i+'" type="checkbox" '+(a.savings?'checked':'')+'> Es de ahorro</label></div></div>').join('');
+  }else if(st===2){
+    h='<h2>¿De dónde te entra plata?</h2><p class="muted">Por ejemplo tu trabajo. Si querés, separá un porcentaje para ahorro cada vez que cobrás. Podés saltear este paso.</p>'
+     +wiz.sources.map((s,i)=>'<div class="item"><div class="grid"><input class="inp wsn" placeholder="Ej: Sueldo hospital" value="'+esc(s.name)+'"><input class="inp wsp" type="number" min="0" max="100" inputmode="decimal" placeholder="% a ahorrar" value="'+(s.pct||'')+'"></div>'+(wiz.sources.length>1?'<button class="danger" data-w="delSrc" data-i="'+i+'" style="margin-top:6px">Quitar</button>':'')+'</div>').join('')
+     +'<button class="secondary full" data-w="addSrc" style="margin-top:8px">＋ Otra fuente</button>';
+  }else{
+    const srcs=wiz.sources.filter(x=>x.name);
+    h='<h2>Listo</h2><p class="muted">Esto es lo que vas a tener:</p><div class="card"><b>Cuentas</b><div class="muted">'+(wiz.accounts.map(a=>esc(a.name)+(a.savings?' (ahorro)':'')).join(' · ')||'ninguna')+'</div>'
+     +'<div style="height:8px"></div><b>Ingresos</b><div class="muted">'+(srcs.map(x=>esc(x.name)+(x.pct?' ('+x.pct+' % a ahorro)':'')).join(' · ')||'ninguno por ahora')+'</div></div>'
+     +'<p class="muted">Después usás <b>＋ Ingreso</b> y <b>＋ Gasto</b>. Tarjetas, servicios, presupuestos y respaldo están en <b>Más</b>.</p>';
+  }
+  const dots='<div class="stepDots">'+[0,1,2,3].map(i=>'<span class="dot '+(i===st?'on':'')+'"></span>').join('')+'</div>';
+  const nav='<div class="nav">'+(st===0?'<button class="secondary" data-w="skip">Saltar</button>':'<button class="secondary" data-w="back">Atrás</button>')+(st===last?'<button data-w="finish">Empezar</button>':'<button data-w="next">Siguiente</button>')+'</div>';
+  $('setupBody').innerHTML=h+dots+nav;
 }
-function finishWelcome(){
-  if($('dontShowWelcome').checked)localStorage.setItem('plataok_welcome_choice_v2','1');
-  else localStorage.removeItem('plataok_welcome_choice_v2');
-  $('welcomeOverlay').classList.add('hide');
+function finishSetup(skip){
+  if(!skip&&wiz){
+    collectSetup();
+    wiz.accounts.forEach(a=>{
+      if(acc(a.name))return;
+      db.accounts.push({name:a.name,balance:0,savings:!!a.savings});
+      if(a.balance)post({type:'Ajuste',amount:Math.abs(a.balance),description:'Saldo inicial',account:a.name,date:today()},[{a:a.name,d:a.balance}]);
+    });
+    const srcs=[],seen={};
+    wiz.sources.forEach(x=>{if(x.name&&!seen[x.name.toLowerCase()]){seen[x.name.toLowerCase()]=1;srcs.push(x)}});
+    if(srcs.some(x=>x.pct>0)&&!savingAccounts().length&&db.accounts.length){
+      const pick=db.accounts.find(a=>a.name!=='Efectivo')||db.accounts[0];pick.savings=true;
+    }
+    const dest=(savingAccounts()[0]||{}).name;
+    srcs.forEach(x=>{if(!db.sources.some(s=>s.name===x.name))db.sources.push({name:x.name,savePct:x.pct,saveAccount:x.pct>0?dest:undefined})});
+  }
+  db.meta.setupDone=true;wiz=null;
+  $('setupOverlay').classList.add('hide');
+  tab('home');save();
 }
+function resetAll(){
+  if(!confirm('Esto borra todas tus cuentas, movimientos y ajustes de este dispositivo. Se guarda una copia automática por si te arrepentís. ¿Seguir?'))return;
+  try{localStorage.setItem(KEY+'_previo',JSON.stringify(db))}catch(_){}
+  db=emptyDB();normalize();persist();render();startSetup();
+}
+$('setupOverlay').addEventListener('click',e=>{
+  const b=e.target.closest('[data-w]');if(!b||!wiz)return;
+  const w=b.dataset.w;
+  if(w==='tog'){
+    const n=b.dataset.n,i=wiz.accounts.findIndex(a=>a.name===n);
+    if(i>=0)wiz.accounts.splice(i,1);else wiz.accounts.push({name:n,balance:0,savings:false});
+    drawSetup();
+  }else if(w==='addAcc'){
+    const el=$('wCustom'),n=el.value.trim();
+    if(!n)return;
+    if(wiz.accounts.some(a=>a.name.toLowerCase()===n.toLowerCase())||cardByName(n))return alert('Ya tenés una cuenta con ese nombre.');
+    wiz.accounts.push({name:n,balance:0,savings:false});drawSetup();
+  }else if(w==='addSrc'){collectSetup();wiz.sources.push({name:'',pct:0});drawSetup()}
+  else if(w==='delSrc'){collectSetup();wiz.sources.splice(Number(b.dataset.i),1);if(!wiz.sources.length)wiz.sources.push({name:'',pct:0});drawSetup()}
+  else if(w==='next'){
+    collectSetup();
+    if(wiz.step===0&&!wiz.accounts.length)return alert('Elegí al menos una cuenta, o tocá Saltar y las agregás después.');
+    wiz.step++;drawSetup();
+  }else if(w==='back'){collectSetup();wiz.step=Math.max(0,wiz.step-1);drawSetup()}
+  else if(w==='skip')finishSetup(true);
+  else if(w==='finish')finishSetup(false);
+});
 
 /* ============ NAVEGACIÓN Y EVENTOS ============ */
 function tab(id){
@@ -777,6 +918,8 @@ document.addEventListener('click',e=>{
   else if(act==='paySvc')payServiceModal(i);
   else if(act==='delSvc'){if(confirm('¿Quitar este servicio de la lista? Los pagos ya hechos siguen en Movimientos.')){db.services.splice(i,1);save()}}
   else if(act==='payInst')payInstModal(id);
+  else if(act==='setup')startSetup();
+  else if(act==='commonSvc'){['Luz','Gas','Internet','Agua'].forEach(n=>{if(!db.services.some(x=>x.name===n))db.services.push({name:n,payments:[]})});save()}
 });
 
 /* ============ PANTALLAS ============ */
@@ -785,20 +928,26 @@ function render(){
   const sum=t=>r2(mm.filter(m=>m.type===t).reduce((s,m)=>s+Number(m.amount||0),0));
   const entries=expenseEntries(month());
   const ing=sum('Ingreso'),gas=r2(entries.reduce((s,x)=>s+x.amount,0));
-  $('balance').textContent=money(db.accounts.reduce((s,a)=>s+a.balance,0));
-  $('income').textContent=money(ing);$('expenses').textContent=money(gas);
+  $('balance').innerHTML=db.accounts.length?db.accounts.map(a=>'<div><small>'+esc(a.name)+'</small><b>'+money(a.balance)+'</b></div>').join(''):'<small>Todavía sin cuentas</small>';
+  /* Ingresos del mes por fuente: nunca se suman entre trabajos */
+  const bySrc={};
+  mm.filter(m=>m.type==='Ingreso').forEach(m=>{const k=(m.source||'Otro ingreso')+(m.sac?' (aguinaldo)':'');bySrc[k]=r2((bySrc[k]||0)+Number(m.amount||0))});
+  const srcKeys=Object.keys(bySrc);
+  $('income').innerHTML=srcKeys.length?srcKeys.map(k=>'<div><span>'+esc(k)+'</span><b>'+money(bySrc[k])+'</b></div>').join(''):'<b>$ 0,00</b>';
+  $('expenses').textContent=money(gas);
 
   const days=db.meta.lastBackup?Math.floor((Date.now()-db.meta.lastBackup)/864e5):null;
-  $('banner').innerHTML=db.moves.length&&(days===null||days>=14)
-    ?'<div class="banner"><b>Hacé una copia de respaldo</b><div class="muted" style="color:#6B5426">'+(days===null?'Todavía no exportaste ninguna copia.':'Hace '+days+' días que no exportás una copia.')+' Tus datos solo están en este dispositivo.</div><button data-act="backup">Exportar copia ahora</button></div>':'';
+  const used=db.moves.some(m=>m.type==='Ingreso'||m.type==='Gasto');
+  $('banner').innerHTML=!used?'':sacBanner()+(db.moves.length&&(days===null||days>=14)
+    ?'<div class="banner"><b>Hacé una copia de respaldo</b><div class="muted" style="color:#6B5426">'+(days===null?'Todavía no exportaste ninguna copia.':'Hace '+days+' días que no exportás una copia.')+' Tus datos solo están en este dispositivo.</div><button data-act="backup">Exportar copia ahora</button></div>':'');
   $('backupInfo').textContent=(db.meta.lastBackup?'Última copia: '+new Date(db.meta.lastBackup).toLocaleDateString('es-AR'):'Todavía no exportaste ninguna copia.')+(persisted===true?' · Almacenamiento protegido contra limpiezas automáticas.':persisted===false?' · El navegador podría borrar los datos si se queda sin espacio.':'');
   $('shareBtn').classList.toggle('hide',!canShareFiles());
   $('creditMode').value=db.meta.creditMode;
   $('creditModeNote').textContent=db.meta.creditMode==='installment'?'Las compras a crédito cuentan por cuota, en el mes de vencimiento.':'Las compras a crédito cuentan completas el mes de la compra.';
 
-  $('accountSummary').innerHTML=db.accounts.map(a=>'<div class="item row"><span>'+esc(a.name)+(a.savings?' <span class="tag">ahorro</span>':'')+'</span><b class="'+(a.balance<0?'red':'')+'">'+money(a.balance)+'</b></div>').join('');
+  $('accountSummary').innerHTML=!db.accounts.length?'<div class="empty">Todavía no tenés cuentas.<br><button style="margin-top:8px" data-act="setup">Configurar mis cuentas</button></div>':db.accounts.map(a=>'<div class="item row"><span>'+esc(a.name)+(a.savings?' <span class="tag">ahorro</span>':'')+'</span><b class="'+(a.balance<0?'red':'')+'">'+money(a.balance)+'</b></div>').join('');
   const ahorroMes=r2(db.savings.filter(s=>(s.date||'').slice(0,7)===month()&&s.type==='aporte').reduce((s,x)=>s+x.amount,0));
-  $('monthSummary').innerHTML='<div class="row"><span>Ingresos registrados</span><b class="green">'+money(ing)+'</b></div><div class="row"><span>Gastos registrados</span><b class="red">'+money(gas)+'</b></div><div class="row"><span>Ahorro separado</span><b>'+money(ahorroMes)+'</b></div><div class="row"><span>Ingresos − gastos</span><b class="'+(ing-gas<0?'red':'green')+'">'+money(ing-gas)+'</b></div>';
+  $('monthSummary').innerHTML=(srcKeys.length?srcKeys.map(k=>'<div class="row"><span>'+esc(k)+'</span><b class="green">'+money(bySrc[k])+'</b></div>').join(''):'<div class="row"><span>Ingresos registrados</span><b class="green">'+money(0)+'</b></div>')+'<div class="row"><span>Gastos registrados</span><b class="red">'+money(gas)+'</b></div><div class="row"><span>Ahorro separado</span><b>'+money(ahorroMes)+'</b></div>';
 
   const spent={};
   entries.forEach(x=>{spent[x.category]=r2((spent[x.category]||0)+x.amount)});
@@ -817,6 +966,14 @@ function render(){
     return '<div class="item row"><div><b>'+esc(x.name)+'</b><div class="muted">'+esc(x.provider||'Tarjeta')+' · cuota '+(x.paid+1)+'/'+x.count+'</div></div><div style="text-align:right"><b>'+money(instAmount(x))+'</b><div class="muted '+cls+'">'+(x.nextDate?(x.nextDate<today()?'Vencida ':'Vence ')+esc(x.nextDate):'')+'</div></div></div>';
   }).join(''):'<div class="empty">No tenés cuotas pendientes.</div>';
 
+  $('firstSteps').innerHTML=db.moves.some(m=>m.type==='Ingreso'||m.type==='Gasto')?'':'<div class="card"><b>Primeros pasos</b><div class="muted" style="margin:6px 0">Registrá lo que cobrás con <b>＋ Ingreso</b> y lo que gastás con <b>＋ Gasto</b>. Tarjetas, servicios, presupuestos y respaldo están en <b>Más</b>.</div></div>';
+  $('secCat').classList.toggle('hide',!catRows.length);
+  $('secInst').classList.toggle('hide',!pend.length);
+  $('secSvc').classList.toggle('hide',!db.services.length);
+  $('cntAcc').textContent=db.accounts.length?db.accounts.length:'';
+  $('cntSrc').textContent=db.sources.length?db.sources.length:'';
+  $('cntCards').textContent=db.cards.length?db.cards.length:'';
+  $('cntSvc').textContent=db.services.length?db.services.length:'';
   $('serviceSummary').innerHTML=db.services.length?db.services.map(s=>{const p=s.payments.find(x=>(x.date||'').slice(0,7)===month());return '<div class="item row"><span>'+esc(s.name)+'</span><span class="tag">'+(p?'Pagado':'Pendiente')+'</span></div>'}).join(''):'<div class="empty">No hay servicios cargados.</div>';
   $('recent').innerHTML=db.moves.length?sortedMoves().slice(0,5).map(moveHTML).join(''):'<div class="empty">Todavía no hay movimientos.</div>';
 
@@ -827,7 +984,10 @@ function render(){
   $('movementList').innerHTML=filtered.length?filtered.slice(0,300).map(moveHTML).join('')+(filtered.length>300?'<div class="muted" style="text-align:center">Mostrando 300 de '+filtered.length+'. Afiná el filtro.</div>':''):'<div class="empty">No hay movimientos para ese filtro.</div>';
 
   const sa=savingAccounts();
-  $('savingsSummary').innerHTML=sa.length?sa.map(a=>'<div class="item row"><span>'+esc(a.name)+'</span><b>'+money(a.balance)+'</b></div>').join('')+'<div class="item row"><b>Total ahorrado</b><b>'+money(sa.reduce((s,a)=>s+a.balance,0))+'</b></div>':'<div class="empty">Marcá al menos una cuenta como "de ahorro" en Más › Cuentas.</div>';
+  $('savingsSummary').innerHTML=sa.length?sa.map(a=>'<div class="item row"><span>'+esc(a.name)+'</span><b>'+money(a.balance)+'</b></div>').join(''):'<div class="empty">Marcá al menos una cuenta como "de ahorro" en Más › Cuentas.</div>';
+  const sacs=db.moves.filter(m=>m.sac).sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+  $('sacHistory').innerHTML=sacs.length?sacs.map(m=>'<div class="item"><div class="row"><div><b>'+esc(sacLabel(m.sem))+(m.source&&m.source!=='Aguinaldo'?' · '+esc(m.source):'')+'</b><div class="muted">'+esc(m.date)+' · neto '+money(m.amount)+' · ahorrado '+money(m.saved||0)+'</div></div><button class="danger" style="flex:none" data-act="del" data-id="'+esc(m.id)+'">Eliminar</button></div></div>').join('')
+:'<div class="empty">Todavía no registraste ningún aguinaldo.</div>';
   const sel=$('savingAccount'),prev=sel.value;sel.innerHTML=opts(sa.map(a=>a.name),prev);
   if(!$('savingDate').value)$('savingDate').value=today();
   $('savingHistory').innerHTML=db.savings.length?[...db.savings].reverse().slice(0,100).map(s=>'<div class="item row"><span>'+esc(s.date)+' · '+esc(s.type)+' · '+esc(s.account)+'</span><b>'+money(s.amount)+'</b></div>').join(''):'<div class="empty">Todavía no hay aportes ni retiros.</div>';
@@ -847,7 +1007,7 @@ try{
   if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().then(ok=>{persisted=ok;render()}).catch(()=>{});
 }catch(e){}
 render();
-showWelcome();
+if(!db.accounts.length&&!db.meta.setupDone)startSetup();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
 </script>
 </body>
